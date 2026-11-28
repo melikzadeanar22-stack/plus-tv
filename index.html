@@ -121,7 +121,13 @@ function play(channel){
   }
 
   if(Hls.isSupported()){
-    hlsPlayer = new Hls();
+    hlsPlayer = new Hls({
+  enableWorker: false,
+  debug: true,
+  xhrSetup: function(xhr) {
+    xhr.timeout = 20000;
+  }
+});
     hlsPlayer.loadSource(channel.url);
     hlsPlayer.attachMedia(video);
 
