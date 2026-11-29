@@ -121,30 +121,46 @@ function play(channel){
     return;
   }
 
-  if(Hls.isSupported()){
+ 
+if (Hls.isSupported()) {
     hlsPlayer = new Hls({
-  enableWorker: false,
-  debug: true,
-  xhrSetup: function(xhr) {
-    xhr.timeout = 20000;
-  }
-});
-    hlsPlayer.loadSource(channel.url);
+        enableWorker: true,
+        debug: false
+    });
+
     hlsPlayer.attachMedia(video);
 
-    hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function(){
-      video.play();
+    hlsPlayer.on(Hls.Events.MEDIA_ATTACHED, function () {
+        hlsPlayer.loadSource(channel.url);
     });
 
-    hlsPlayer.on(Hls.Events.ERROR, function(event, data){
-      document.getElementById("status").textContent =
-        "HLS xətası: " + data.type + " / " + data.details;
+    hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
+        video.play().catch(function (err) {
+            document.getElementById("status").textContent =
+                "Video başlamaq üçün ekrana toxunun.";
+        });
     });
 
-  } else if(video.canPlayType("application/vnd.apple.mpegurl")){
+    hlsPlayer.on(Hls.Events.ERROR, function (event, data) {
+        if (data.fatal) {
+            document.getElementById("status").textContent =
+                "Yayım xətası: " + data.type +
+                " / " + data.details;
+        }
+    });
+
+} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
     video.src = channel.url;
-    video.play();
-  }
+
+    video.play().catch(function () {
+        document.getElementById("status").textContent =
+            "Video başlamaq üçün ekrana toxunun.";
+    });
+
+} else {
+    document.getElementById("status").textContent =
+        "Bu brauzer HLS yayımını dəstəkləmir.";
+}
 }
 function showChannels(){
   const q = document.getElementById("search").value.toLowerCase();
