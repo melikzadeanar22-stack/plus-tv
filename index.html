@@ -121,7 +121,7 @@ function play(channel){
     return;
   }
 
- 
+ const streamUrl = "https://plus-tv-server.onrender.com/proxy?url=" + encodeURIComponent(channel.url);
 if (Hls.isSupported()) {
     hlsPlayer = new Hls({
         enableWorker: true,
@@ -131,7 +131,7 @@ if (Hls.isSupported()) {
     hlsPlayer.attachMedia(video);
 
     hlsPlayer.on(Hls.Events.MEDIA_ATTACHED, function () {
-        hlsPlayer.loadSource(channel.url);
+        hlsPlayer.loadSource(streamUrl);
     });
 
     hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
@@ -150,7 +150,7 @@ if (Hls.isSupported()) {
     });
 
 } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-    video.src = channel.url;
+    video.src = streamUrl;
 
     video.play().catch(function () {
         document.getElementById("status").textContent =
