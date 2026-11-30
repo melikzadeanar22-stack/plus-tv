@@ -98,8 +98,7 @@
             renderChannels(filtered);
         }
     }
-
-    function playChannel(channel) {
+function playChannel(channel) {
         document.getElementById('playing').textContent = `Hal hazırda: ${channel.name}`;
         const video = document.getElementById('screen');
         const frame = document.getElementById('channelFrame');
@@ -118,8 +117,9 @@
         if (Hls.isSupported() && channel.url.includes('.m3u8')) {
             video.style.display = 'block';
             status.textContent = 'Kanal açılır...';
+            const streamUrl = 'https://corsproxy.io/?' + encodeURIComponent(channel.url);
             currentHls = new Hls();
-            currentHls.loadSource(channel.url);
+            currentHls.loadSource(streamUrl);
             currentHls.attachMedia(video);
             currentHls.on(Hls.Events.MANIFEST_PARSED, () => {
                 video.play().catch(() => {
@@ -138,9 +138,4 @@
             status.textContent = '';
         }
     }
-
-    renderChannels(data);
-</script>
-
-</body>
-</html>
+  
