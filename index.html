@@ -117,7 +117,7 @@ function playChannel(channel) {
         if (Hls.isSupported() && channel.url.includes('.m3u8')) {
             video.style.display = 'block';
             status.textContent = 'Kanal açılır...';
-            const streamUrl = 'https://corsproxy.io/?' + encodeURIComponent(channel.url);
+            const streamUrl = channel.url;
             currentHls = new Hls();
             currentHls.loadSource(streamUrl);
             currentHls.attachMedia(video);
