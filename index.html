@@ -1,200 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="az">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLUS TV</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#111b2c;padding:20px;font-size:25px;font-weight:bold}
-header span{color:#42baff}
-.container{padding:16px}
-.hero{background:linear-gradient(135deg,#123e70,#111b2c);padding:25px;border-radius:18px}
-.hero h1{font-size:27px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #34445b;background:#18243a;color:white;margin:15px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-button{background:#087fca;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold}
-button:disabled{background:#465266;color:#bbb}
-.player{background:#111b2c;padding:12px;border-radius:14px;margin:20px 0}
-video{width:100%;height:240px;border:0;background:#000;border-radius:10px}
-.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.channel{background:#172238;padding:16px;border-radius:13px;text-align:center}
-.channel h3{margin:10px 0}
-footer{text-align:center;padding:25px;color:#8295ad}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLUS TV</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #080d18; color: white; font-family: Arial, sans-serif; }
+        header { background: #111b2c; padding: 20px; text-align: center; }
+        header span { color: #42baff; font-size: 25px; font-weight: bold; }
+        .container { padding: 16px; max-width: 1200px; margin: auto; }
+        .hero { text-align: center; margin-bottom: 20px; }
+        .hero h1 { font-size: 27px; margin: 0; }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        button { background: #087fca; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0060a0; }
+        .player { margin-bottom: 20px; background: #000; border-radius: 10px; overflow: hidden; }
+        video, iframe { width: 100%; height: 500px; border: none; display: none; }
+        #status { text-align: center; padding: 20px; font-weight: bold; color: #aaa; }
+        .channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .channel-card { background: #111b2c; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; border: 1px solid #1f2d42; }
+        .channel-card:hover { border-color: #42baff; }
+        .channel-card h3 { margin: 0 0 10px 0; font-size: 16px; }
+        footer { text-align: center; padding: 40px; color: #777; font-size: 14px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 </head>
 <body>
-<header>PLUS <span>TV</span></header>
+
+<header>
+    <span>PLUS TV</span>
+</header>
+
 <div class="container">
-<div class="hero">
-<h1>PLUS TV-yə xoş gəlmisiniz!</h1>
-<p>Azərbaycan, Türkiyə və Rusiya kanalları bir platformada.</p>
+    <div class="hero">
+        <h1>PLUS TV-yə xoş gəlmisiniz!</h1>
+        <p>Azərbaycan, Türkiyə və Rusiya kanalları bir platformada.</p>
+    </div>
+
+    <div class="filters">
+        <button onclick="filterChannels('Hamısı')">Hamısı</button>
+        <button onclick="filterChannels('Azərbaycan')">Azərbaycan</button>
+        <button onclick="filterChannels('Türkiyə')">Türkiyə</button>
+        <button onclick="filterChannels('Rusiya')">Rusiya</button>
+    </div>
+
+    <div class="player">
+        <div id="playing" style="padding: 10px; background: #0d1624; text-align: center; font-weight: bold; border-bottom: 1px solid #1f2d42;">Kanal seçilməyib</div>
+        <video id="screen" controls playsinline></video>
+        <iframe id="channelFrame" allowfullscreen></iframe>
+        <div id="status">İzləmək istədiyiniz kanalı seçin.</div>
+    </div>
+
+    <div class="channels" id="channelList"></div>
 </div>
 
-<h2>Canlı televiziya</h2>
-<div class="player">
-<h3 id="playing">Kanal seçin</h3>
-<video id="screen" controls playsinline autoplay
-style="width:100%;height:240px;background:black;">
-</video>
-<iframe id="channelFrame" style="width:100%;height:240px;border:0;display:none;" allowfullscreen></iframe>
-<p id="status">İzləmək istədiyiniz kanalı seçin.</p>
-</div>
-
-<input id="search" placeholder="Kanal axtar..." oninput="showChannels()">
-
-<div class="filters">
-<button onclick="filter('Hamısı')">Hamısı</button>
-<button onclick="filter('Azərbaycan')">Azərbaycan</button>
-<button onclick="filter('Türkiyə')">Türkiyə</button>
-<button onclick="filter('Rusiya')">Rusiya</button>
-</div>
-
-<div class="channels" id="channels"></div>
-</div>
-
-<footer>PLUS TV © 2026<br>Online Television Platform</footer>
+<footer>
+    PLUS TV © 2026 • Online Television Platform
+</footer>
 
 <script>
-const data = [
-{name:"AzTV",country:"Azərbaycan",url:""},
-{name:"İTV",country:"Azərbaycan",url:"https://live.itv.az/itv.m3u8"}, 
-{name:"CBC Sport",country:"Azərbaycan",url:""},
-{name:"ATV",country:"Azərbaycan",url:"https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8"},
-{name:"Space TV",country:"Azərbaycan",url:""},
-{name:"Xəzər TV",country:"Azərbaycan",url:""},
-{name:"ARB",country:"Azərbaycan",url:""},
-{name:"Mədəniyyət TV",country:"Azərbaycan",url:""},
-{name:"TRT 1",country:"Türkiyə",url:"https://tv-trt1.medya.trt.com.tr/master.m3u8"},
-{name:"Star TV",country:"Türkiyə",url:"https://bstelevision.com/proxy.php?b64=aHR0cHM6Ly90Z24uYm96enR2LmNvbS9lc2hndHYtdHJuMDkvZ2luLXN0YXJ0di90cmFja3MtdjFhMS9tb25vLm0zdTg%2FbmltYmxlc2Vzc2lvbmlkPTIwMzE2Mzg3NzI%3D&s=3059b62b75d7316a09adf264"},
-{name:"Kanal D",country:"Türkiye",url:"https://demiroren.daioncdn.net/kanald/kanald_720p.m3u8?&sid=8ylvmwiokpan&app=da2109ea-5dfe-4107-89ab-23593336ed61&ce=3"},
-{name:"NOW TV",country:"Türkiyə",url:"https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"},
-{name:"Россия 1",country:"Rusiya",url:"https://stream.smotrim.ru/hls2/russia_hd/playlist_1.m3u8"},
-{name:"РБК",country:"Rusiya",url:""},
-{name:"Россия 24",country:"Rusiya",url:"https://stream.smotrim.ru/hls2/russia_24/playlist_3.m3u8"}, 
-{name:"Test TV",country:"Rusiya",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
-{name:"Show TV",country:"Türkiyə",url:"https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=62c0dfbc1f5b5792ec0767239b78d719"},
-  ];
-let selected = "Hamısı";
+    const data = [
+        { name: "ATV", country: "Azərbaycan", url: "https://live.itv.az/atv/atv.m3u8" },
+        { name: "İTV", country: "Azərbaycan", url: "https://live.itv.az/itv/itv.m3u8" },
+        { name: "CBC Sport", country: "Azərbaycan", url: "https://livestream.cbc.az/cbcsport/index.m3u8" },
+        { name: "Space TV", country: "Azərbaycan", url: "https://tvstream.az/spacetv/playlist.m3u8" },
+        { name: "Xəzər TV", country: "Azərbaycan", url: "https://live.itv.az/xazar/xazar.m3u8" },
+        { name: "TRT 1", country: "Türkiyə", url: "https://tv-trt1.medya.trt.com.tr/master.m3u8" },
+        { name: "Star TV", country: "Türkiyə", url: "https://dogus-live.ercdn.net/startv/startv_720.m3u8" },
+        { name: "Kanal D", country: "Türkiyə", url: "https://dogus-live.ercdn.net/kanald/kanald_720.m3u8" },
+        { name: "Show TV", country: "Türkiyə", url: "https://show-live.ercdn.net/showtv/showtv_720.m3u8" },
+        { name: "Fox TV", country: "Türkiyə", url: "https://now-live.ercdn.net/now/now_720.m3u8" },
+        { name: "Первый канал", country: "Rusiya", url: "https://stream.smotrim.ru/kanal1/playlist.m3u8" },
+        { name: "Россия 24", country: "Rusiya", url: "https://stream.smotrim.ru/russia24/playlist.m3u8" },
+        { name: "НТВ", country: "Rusiya", url: "https://stream.smotrim.ru/ntv/playlist.m3u8" }
+    ];
 
-function filter(country){
-  selected = country;
-  showChannels();
-}
-let hlsPlayer = null;
+    let currentHls = null;
 
-
-function play(channel){
-  const video = document.getElementById("screen");
-  const frame = document.getElementById("channelFrame");
-
-  document.getElementById("playing").textContent = channel.name;
-
-  if(hlsPlayer){
-    hlsPlayer.destroy();
-    hlsPlayer = null;
-  }
-
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
-
-  frame.removeAttribute("src");
-  frame.style.display = "none";
-  video.style.display = "block";
-
-  if(channel.embedUrl || channel.officialPage){
-    video.style.display = "none";
-    frame.style.display = "block";
-    frame.src = channel.embedUrl || channel.officialPage;
-    document.getElementById("status").textContent =
-      "Kanal açılır...";
-    return;
-  }
-
-  if(!channel.url){
-    document.getElementById("status").textContent =
-      "Canlı yayım ünvanı əlavə edilməyib.";
-    return;
-  }
-
- const streamUrl = "https://plus-tv-server.onrender.com/proxy?url=" + encodeURIComponent(channel.url);
-if (Hls.isSupported()) {
-    hlsPlayer = new Hls({
-        enableWorker: true,
-        debug: false
-    });
-
-    hlsPlayer.attachMedia(video);
-
-    hlsPlayer.on(Hls.Events.MEDIA_ATTACHED, function () {
-        hlsPlayer.loadSource(streamUrl);
-    });
-
-    hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
-        video.play().catch(function (err) {
-            document.getElementById("status").textContent =
-                "Video başlamaq üçün ekrana toxunun.";
+    function renderChannels(channels) {
+        const container = document.getElementById('channelList');
+        container.innerHTML = '';
+        channels.forEach(channel => {
+            const card = document.createElement('div');
+            card.className = 'channel-card';
+            card.onclick = () => playChannel(channel);
+            card.innerHTML = `<h3>${channel.name}</h3><p>${channel.country}</p>`;
+            container.appendChild(card);
         });
-    });
+    }
 
-    hlsPlayer.on(Hls.Events.ERROR, function (event, data) {
-        if (data.fatal) {
-            document.getElementById("status").textContent =
-                "Yayım xətası: " + data.type +
-                " / " + data.details;
+    function filterChannels(country) {
+        if (country === 'Hamısı') {
+            renderChannels(data);
+        } else {
+            const filtered = data.filter(c => c.country === country);
+            renderChannels(filtered);
         }
-    });
+    }
 
-} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-    video.src = streamUrl;
+    function playChannel(channel) {
+        document.getElementById('playing').textContent = `Hal hazırda: ${channel.name}`;
+        const video = document.getElementById('screen');
+        const frame = document.getElementById('channelFrame');
+        const status = document.getElementById('status');
 
-    video.play().catch(function () {
-        document.getElementById("status").textContent =
-            "Video başlamaq üçün ekrana toxunun.";
-    });
+        if (currentHls) {
+            currentHls.destroy();
+            currentHls = null;
+        }
 
-} else {
-    document.getElementById("status").textContent =
-        "Bu brauzer HLS yayımını dəstəkləmir.";
-}
-}
-function showChannels(){
-  const q = document.getElementById("search").value.toLowerCase();
-  const list = data.filter(c =>
-    (selected === "Hamısı" || c.country === selected) &&
-    c.name.toLowerCase().includes(q)
-  );
+        video.style.display = 'none';
+        frame.style.display = 'none';
+        video.src = '';
+        frame.src = '';
 
-  const area = document.getElementById("channels");
-  area.innerHTML = "";
+        if (Hls.isSupported() && channel.url.includes('.m3u8')) {
+            video.style.display = 'block';
+            status.textContent = 'Kanal açılır...';
+            currentHls = new Hls();
+            currentHls.loadSource(channel.url);
+            currentHls.attachMedia(video);
+            currentHls.on(Hls.Events.MANIFEST_PARSED, () => {
+                video.play().catch(() => {
+                    status.textContent = 'Avtomatik oynatma bloklandı, videoya toxunun.';
+                });
+                status.textContent = '';
+            });
+            currentHls.on(Hls.Events.ERROR, (event, data) => {
+                if (data.fatal) {
+                    status.textContent = 'Yayın yüklənərkən xəta baş verdi.';
+                }
+            });
+        } else {
+            frame.src = channel.url;
+            frame.style.display = 'block';
+            status.textContent = '';
+        }
+    }
 
-  list.forEach(c => {
-    const div = document.createElement("div");
-    div.className = "channel";
-
-    const name = document.createElement("h3");
-    name.textContent = c.name;
-
-    const country = document.createElement("p");
-    country.textContent = c.country;
-
-    const btn = document.createElement("button");
-    btn.textContent = "Canlı izlə";
-    btn.onclick = () => play(c);
-
-    div.appendChild(name);
-    div.appendChild(country);
-    div.appendChild(btn);
-    area.appendChild(div);
-  });
-}
-
-document.getElementById("search").addEventListener("input", showChannels);
-showChannels();
+    renderChannels(data);
 </script>
+
 </body>
 </html>
