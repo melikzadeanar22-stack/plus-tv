@@ -79,6 +79,7 @@ footer{text-align:center;padding:30px;color:#777}
 <div class="player">
 <div id="playing">Kanal seçilməyib</div>
 <video id="screen" controls playsinline></video>
+ <iframe id="youtubeScreen" style="display:none;width:100%;aspect-ratio:16/9;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 <div id="status">İzləmək istədiyiniz kanalı seçin.</div>
 </div>
 
@@ -155,7 +156,18 @@ function playChannel(channel){
  const status=document.getElementById("status");
 
  stopPlayer();
+const youtubeScreen = document.getElementById("youtubeScreen");
 
+if (channel.name === "Star TV") {
+  youtubeScreen.src = "https://www.youtube.com/embed/bG6KGmXhueY?autoplay=1";
+  youtubeScreen.style.display = "block";
+  document.getElementById("screen").style.display = "none";
+  return;
+}
+
+youtubeScreen.src = "";
+youtubeScreen.style.display = "none";
+document.getElementById("screen").style.display = "block";
  document.getElementById("playing").textContent=
  "Hazırda: "+channel.name;
 
