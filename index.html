@@ -190,24 +190,35 @@ function playChannel(channel){
    });
   });
 
-  currentHls.on(Hls.Events.ERROR,(event,error)=>{
-   if(!error.fatal)return;
+ 
+currentHls.on(Hls.Events.ERROR,(event,error)=>{
 
-   if(error.type===Hls.ErrorTypes.NETWORK_ERROR){
-    status.textContent="Şəbəkə və ya manifest xətası: "+
-    error.details;
-   }
-   else if(error.type===Hls.ErrorTypes.MEDIA_ERROR){
-    status.textContent="Video formatı xətası.";
-    currentHls.recoverMediaError();
-   }
-   else{
-    status.textContent="Yayım açıla bilmədi: "+
-    error.details;
-    currentHls.destroy();
-    currentHls=null;
-   }
-  });
+ const status=document.getElementById("status");
+
+ const httpCode=error.response?.code || 0;
+ const detail=error.details || "Naməlum xəta";
+ const type=error.type || "Naməlum tip";
+ const responseText=
+   (error.response?.text || "").slice(0,180);
+
+ console.error("PLUS TV HLS DIAGNOSTIC:",error);
+
+ status.textContent=
+   "XƏTA: "+detail+
+   " | HTTP: "+httpCode+
+   " | TİP: "+type+
+   (responseText ? " | SERVER: "+responseText : "");
+
+ if(!error.fatal)return;
+
+ if(error.type===Hls.ErrorTypes.MEDIA_ERROR){
+   currentHls.recoverMediaError();
+ }else{
+   currentHls.destroy();
+   currentHls=null;
+ }
+});
+
 
  }
  else if(video.canPlayType("application/vnd.apple.mpegurl")){
