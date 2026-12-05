@@ -321,14 +321,7 @@ if(channel.name==="Star TV"){
 youtubeScreen.style.display="block";
     document.getElementById("fullscreenBtn").style.display="block";
 
-    youtubeScreen.srcdoc=`
-        <html>
-        <body style="margin:0;background:#080808;color:white;
-        display:flex;align-items:center;justify-content:center;
-        height:100vh;font-family:Arial;font-size:32px;">
-        YouTube
-        </body>
-        </html>`;
+   youtubeScreen.src="https://www.youtube.com/embed/82O6yOy_XwE?autoplay=1&rel=0";
 
     status.textContent="YouTube";
     return;
