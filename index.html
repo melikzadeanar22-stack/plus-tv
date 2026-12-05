@@ -322,7 +322,7 @@ youtubeScreen.style.transformOrigin="center center";
 }
 
  
- if(!channel.url.includes(".m3u8") || channel.url.includes("...")){
+if(!channel.url || !channel.url.includes(".m3u8") || channel.url.includes("...")){
   status.textContent="Bu kanalın tam yayım ünvanı əlavə edilməlidir.";
   return;
  }
