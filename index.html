@@ -318,10 +318,18 @@ if(channel.name==="Star TV"){
     document.getElementById("placeholder").style.display="none";
     video.style.display="none";
     youtubeScreen.style.display="block";
- document.getElementById("fullscreenBtn").style.display="block";
-youtubeScreen.src="https://www.youtube.com/embed/82O6yOy_XwE?autoplay=1&controls=1";
-   
-    status.textContent="Star TV canlı yayımı";
+    document.getElementById("fullscreenBtn").style.display="block";
+
+    youtubeScreen.srcdoc=`
+        <html>
+        <body style="margin:0;background:#080808;color:white;
+        display:flex;align-items:center;justify-content:center;
+        height:100vh;font-family:Arial;font-size:32px;">
+        YouTube
+        </body>
+        </html>`;
+
+    status.textContent="YouTube";
     return;
 }
 
