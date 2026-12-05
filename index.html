@@ -306,7 +306,7 @@ const status=document.getElementById("status");
 const youtubeScreen=document.getElementById("youtubeScreen");
 stopPlayer();
 
-youtubeScreen.style.display="none";
+const starFrameBox=document.getElementById("starFrameBox");
  document.getElementById("fullscreenBtn").style.display="none";
 youtubeScreen.src="";
 
@@ -317,7 +317,8 @@ youtubeScreen.src="";
 if(channel.name==="Star TV"){
     document.getElementById("placeholder").style.display="none";
     video.style.display="none";
-    youtubeScreen.style.display="block";
+    starFrameBox.style.display="block";
+youtubeScreen.style.display="block";
     document.getElementById("fullscreenBtn").style.display="block";
 
     youtubeScreen.srcdoc=`
