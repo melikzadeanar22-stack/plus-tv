@@ -286,20 +286,6 @@ function playChannel(channel){
  const video=document.getElementById("screen");
  const status=document.getElementById("status");
  stopPlayer();
- const youtubeScreen = document.getElementById("youtubeScreen");
-
-if (channel.name === "Star TV") {
-  youtubeScreen.src = "https://www.youtube.com/embed/82O6yOy_XwE?autoplay=1";
-  youtubeScreen.style.display = "block";
-  video.style.display = "none";
-  document.getElementById("placeholder").style.display = "none";
-  document.getElementById("playing").textContent = "Hazırda: Star TV";
-  status.textContent = "Star TV canlı yayımı";
-  return;
-}
-
-youtubeScreen.src = "";
-youtubeScreen.style.display = "none";
 
  document.getElementById("playing").textContent=channel.name;
  status.textContent="Yayım yoxlanılır...";
