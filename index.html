@@ -218,6 +218,7 @@ footer{text-align:center;padding:15px;color:#777}
   <div class="player-head">
    <span id="playing">● CANLI YAYIM</span>
    <span class="live-label">● CANLI</span>
+   <button id="fullscreenBtn" onclick="toggleFullscreen()">⛶</button>
   </div>
   <div class="placeholder" id="placeholder">
    <strong>MARS TV</strong>
@@ -351,6 +352,16 @@ youtubeScreen.style.transformOrigin="center center";
   },{once:true});
   video.addEventListener("error",()=>status.textContent="Brauzer yayımı yükləyə bilmədi.",{once:true});
  }else status.textContent="Bu brauzer HLS yayımını dəstəkləmir.";
+}
+
+function toggleFullscreen(){
+    const player=document.querySelector(".player");
+
+    if(!document.fullscreenElement){
+        player.requestFullscreen().catch(()=>{});
+    }else{
+        document.exitFullscreen();
+    }
 }
 
 function createChannelCard(channel){
