@@ -29,5 +29,7 @@ const channels = [
   {name:"TV100",country:"Türkiye",url:"M3U8_UNVANI"},
   {name:"Первый канал",country:"Rusiya",url:"https://stream.smotrim.ru/kanal1/playlist.m3u8"},
   {name:"Россия 24",country:"Rusiya",url:"https://stream.smotrim.ru/russia24/playlist.m3u8"},
-  {name:"НТВ",country:"Rusiya",url:"https://stream.smotrim.ru/ntv/playlist.m3u8"}
-];
+  {name:"НТВ",country:"Rusiya",url:"https://stream.smotrim.ru/ntv/playlist.m3u8"},
+  {name:"ARB TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/arb/stream5/stream.m3u8"},
+  {name:"İdman TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/idman/stream4/stream.m3u8"},
+ ];
