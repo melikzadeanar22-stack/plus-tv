@@ -56,7 +56,7 @@ window.channels = [
 
 // UŞAQ
 {name:"TRT Çocuk",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Minika GO",country:"Türkiye",url:"M3U8_UNVANI"},
+{name:"Minika GO",country:"Türkiye",url:"https://trkvz-live.ercdn.net/minikago/minikago_576p.m3u8?st=jLPsVg4r3CWr0MP58_Nh1g&e=1796636267"},
 {name:"Minika Çocuk",country:"Türkiye",url:"M3U8_UNVANI"},
 {name:"Cartoon Network",country:"Türkiye",url:"https://yayin2.canlitv.fun/live/cartoon-network.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
 {name:"Disney Channel",country:"Türkiye",url:"M3U8_UNVANI"},
