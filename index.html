@@ -266,78 +266,7 @@ style="display:none;cursor:pointer;">
 <footer>MARS TV © 2026</footer>
 
 <script>
-const data = [
-{name:"ATV",country:"Azərbaycan",url:"https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8"},
-{name:"İTV",country:"Azərbaycan",url:"https://live.itv.az/itv.m3u8"},
-{name:"CBC Sport",country:"Azərbaycan",url:"https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8"},
-{name:"Space TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/arb/stream5/stream.m3u8"},
-{name:"Xəzər TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/xezer/stream/stream.m3u8"},
-{name:"TRT 1",country:"Türkiyə",url:"https://tv-trt1.medya.trt.com.tr/master.m3u8"},
-{name:"Star TV",country:"Türkiye",url:"https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=8z66s8kqoqh9&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3"},
-{name:"Kanal D",country:"Türkiyə",url:"https://yayin2.canlitv.fun/live/kanald.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
-{name:"Show TV",country:"Türkiyə",url:"https://tr.canlitv.watch/cixo/p/d8b30755816196ba2f81.m3u8?u=aHR0cHM6Ly9jaW5lci5kYWlvbmNkbi5uZXQvc2hvd3R2L3Nob3d0dl8xMDgwcC5tM3U4P2V4PTE2NjQ3NjYxNzUmc3Q9UkJ6aFN1R2F1bmEwT0dsZC1ESlVWQSZ0dj0xJnNpZD04YmJhaG9hZHNtY3EmYXBwPTRiYzg1NmVmLTRjNjgtNGE5NC1iYzg3LTM3ZGZhYWE2NjU1OCZjZT0z&k=56&y=1&i=0"},
-{name:"NOW TV",country:"Türkiyə",url:"https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"},
-{name:"Первый канал",country:"Rusiya",url:"https://stream.smotrim.ru/kanal1/playlist.m3u8"},
-{name:"Россия 24",country:"Rusiya",url:"https://stream.smotrim.ru/russia24/playlist.m3u8"},
-{name:"НТВ",country:"Rusiya",url:"https://stream.smotrim.ru/ntv/playlist.m3u8"},
-{name:"ARB TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/arb/stream5/stream.m3u8"},
-{name:"İdman TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/idman/stream4/stream.m3u8"},
-{name:"Baku TV",country:"Azərbaycan",url:"https://rtmp.baku.tv/hls/bakutv.m3u8"},
-{name:"REAL TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/realtv/stream2/stream.m3u8"},
-{name:"ARB 24",country:"Azərbaycan",url:"https://operativmm.az/tvs/arb24/stream/index.m3u8"},
-{name:"AzTV",country:"Azərbaycan",url:"https://operativmm.az/tvs/az/stream9/index.m3u8"},
-{name:"Euro Star TV",country:"Türkiye",url:"https://dogusdyg-eurostar.lg.mncdn.com/dogusdyg_eurostar/live_1080p3000000kbps/index.m3u8?st=Ew2ldh4s7caEZUyR41uXcA&e=1796570469"},
-// TÜRKİYƏ
-{name:"TRT 1",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"ATV",country:"Türkiye",url:"https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=qvDD-zX-hztxi9DIP7HZRw&e=1796531573"},
-{name:"Show TV",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TV8",country:"Türkiye",url:"https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_480p.m3u8"},
-{name:"TV8,5",country:"Türkiye",url:"https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8bucuk/tv8bucuk_1080p.m3u8"},
-{name:"Kanal 7",country:"Türkiye",url:"https://kanal7-live.daioncdn.net/kanal7/kanal7_720p.m3u8"},
-{name:"Teve2",country:"Türkiye",url:"https://yayin2.canlitv.fun/live/teve2.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
-{name:"Beyaz TV",country:"Türkiye",url:"https://yayin2.canlitv.fun/live/beyaztv.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
-{name:"360 TV",country:"Türkiye",url:"https://360tv-live.lg.mncdn.com/tv360_turkmedya/live_1080p3000000kbps/index.m3u8"},
-{name:"A2",country:"Türkiye",url:"https://trkvz-live.ercdn.net/a2tv/a2tv_720p.m3u8?st=QMjm-JMeoIHhrbWC9cz1wg&e=1796543853"},
-{name:"Bloomberg HT",country:"Türkiye",url:"https://ciner.daioncdn.net/bloomberght/bloomberght_720p.m3u8?ex=1649424566&st=4Y790MeXScF5LDOhVNykUQ&tv=1&sid=8z7ayrxm6nxn&app=201b9556-b11c-4d92-b264-f21fd24e9aaf&ce=3"},
-{name:"CNN Türk",country:"Türkiye",url:"https://yayin2.canlitv.fun/live/cnnturk.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
-{name:"NTV",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Habertürk",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"A Haber",country:"Türkiye",url:"https://trkvz-live.ercdn.net/ahaberhd/ahaberhd_720p.m3u8?st=FqyKsXoZt3-l3bkDnd8j5g&e=1796544321"},
-{name:"TRT Haber",country:"Türkiye",url:"https://tv-trthaber.medya.trt.com.tr/master_360.m3u8"},
-{name:"Haber Global",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Halk TV",country:"Türkiye",url:"https://halktv-live.daioncdn.net/halktv/halktv_720p.m3u8"},
-{name:"Sözcü TV",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TGRT Haber",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TV100",country:"Türkiye",url:"M3U8_UNVANI"},
-
-// İDMAN
-{name:"beIN Sports 1",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"beIN Sports 2",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"beIN Sports 3",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"beIN Sports Max 1",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"beIN Sports Max 2",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT Spor",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT Spor Yıldız",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"A Spor",country:"Türkiye",url:"https://trkvz.daioncdn.net/aspor/aspor_1080p.m3u8?e=1796544037&st=jPPu1IjTyBaDqYdpKDZA9A&sid=8z79ytbnyept&app=45f847c4-04e8-419a-a561-2ebf87084765&ce=3"},
-{name:"HT Spor",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"FB TV",country:"Türkiye",url:"M3U8_UNVANI"},
-
-// UŞAQ
-{name:"TRT Çocuk",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Minika GO",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Minika Çocuk",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"Cartoon Network",country:"Türkiye",url:"https://yayin2.canlitv.fun/live/cartoon-network.stream/playlist.m3u8?hash=02b8a8bddcb65f960325e99b7715d09c"},
-{name:"Disney Channel",country:"Türkiye",url:"M3U8_UNVANI"},
-
-// SƏNƏDLİ VƏ DİGƏR
-{name:"TRT Belgesel",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT 2",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TLC",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"DMAX",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT Müzik",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT Türk",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"TRT World",country:"Türkiye",url:"M3U8_UNVANI"}
-];
+const data = channels;
 
 let currentHls=null;
 
