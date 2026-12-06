@@ -1,3 +1,4 @@
+window.channels = [
 {name:"ATV",country:"Azərbaycan",url:"https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8"},
 {name:"İTV",country:"Azərbaycan",url:"https://live.itv.az/itv.m3u8"},
 {name:"CBC Sport",country:"Azərbaycan",url:"https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8"},
