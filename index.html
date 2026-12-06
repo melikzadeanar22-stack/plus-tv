@@ -280,7 +280,19 @@ let currentHls=null;
   });
 })
 .catch(err => console.log("Yeniləmə xətası:", err));
-
+setInterval(() => {
+  fetch("https://melikzadeanar22-stack.github.io/plus-tv/channels.json?t=" + Date.now())
+    .then(r => r.json())
+    .then(result => {
+      result.channels.forEach(updated => {
+        const ch = data.find(c => c.name === updated.name);
+        if (ch && updated.url.startsWith("https://")) {
+          ch.url = updated.url;
+        }
+      });
+    })
+    .catch(err => console.log("Yeniləmə xətası:", err));
+}, 60000);
 function stopPlayer(){
  const video=document.getElementById("screen");
  if(currentHls){currentHls.destroy();currentHls=null;}
