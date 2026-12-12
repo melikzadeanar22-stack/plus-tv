@@ -21,7 +21,7 @@ window.channels = [
 {name:"Euro Star TV",country:"Türkiye",url:"https://dogusdyg-eurostar.lg.mncdn.com/dogusdyg_eurostar/live_1080p3000000kbps/index.m3u8?st=Ew2ldh4s7caEZUyR41uXcA&e=1796570469"},
 // TÜRKİYƏ
 {name:"TRT 1",country:"Türkiye",url:"M3U8_UNVANI"},
-{name:"ATV",country:"Türkiye",url:"https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=qvDD-zX-hztxi9DIP7HZRw&e=1796531573"},
+{name:"ATV",country:"Türkiye",url:"https://https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"},
 {name:"Show TV",country:"Türkiye",url:"M3U8_UNVANI"},
 {name:"TV8",country:"Türkiye",url:"https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_480p.m3u8"},
 {name:"TV8,5",country:"Türkiye",url:"https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8bucuk/tv8bucuk_1080p.m3u8"},
