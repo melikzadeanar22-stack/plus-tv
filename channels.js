@@ -10,7 +10,7 @@ window.channels = [
 {name:"Show TV",country:"Türkiyə",url:"https://tr.canlitv.watch/cixo/p/d8b30755816196ba2f81.m3u8?u=aHR0cHM6Ly9jaW5lci5kYWlvbmNkbi5uZXQvc2hvd3R2L3Nob3d0dl8xMDgwcC5tM3U4P2V4PTE2NjQ3NjYxNzUmc3Q9UkJ6aFN1R2F1bmEwT0dsZC1ESlVWQSZ0dj0xJnNpZD04YmJhaG9hZHNtY3EmYXBwPTRiYzg1NmVmLTRjNjgtNGE5NC1iYzg3LTM3ZGZhYWE2NjU1OCZjZT0z&k=56&y=1&i=0"},
 {name:"NOW TV",country:"Türkiyə",url:"https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"},
 {name:"Первый канал",country:"Rusiya",url:"https://stream.smotrim.ru/kanal1/playlist.m3u8"},
-{name:"Россия 1",country:"Rusiya",url:"https://river-3-374.rtbcdn.ru/stream/genetta-412.ntv.rutube.ru/ovTbvvV1OtTPqiuBlpep4g/1798390915/2742a3c42be661ea732705f80adb7bdd/720p_stream.m3u8"},
+{name:"Россия 1",country:"Rusiya",url:"https://live.smotrim.ru/vgtrk/0/russia1-hd/792000_576p.m3u8"},
 {name:"НТВ",country:"Rusiya",url:"https://stream.smotrim.ru/ntv/playlist.m3u8"},
 {name:"ARB TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/arb/stream5/stream.m3u8"},
 {name:"İdman TV",country:"Azərbaycan",url:"https://operativmm.az/tvs/idman/stream4/stream.m3u8"},
