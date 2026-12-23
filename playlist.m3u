@@ -19,6 +19,7 @@ https://nowtv-live-ad.ercdn.net/nowtv/nowtv_480p.m3u8?e=1798085758&st=Afq2hn5TXu
 https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=90yfzq5ty82y&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
 
 #EXTINF:-1 tvg-id="af0zo9et4xguwsk" tvg-logo="https://dsmart-static-v2.ercdn.net/content/Q/ou/11887/Thumbnail.png?v=636926485630162197" group-title="Türkiye",TRT 1
+https://tv-trt1.medya.trt.com.tr/master
 
 #EXTINF:-1 tvg-id="a8t877hb0oandbv" tvg-logo="https://dsmart-static-v2.ercdn.net/content/k/0U/13732/Thumbnail.png?v=636934334673308427" group-title="Türkiye",Kanal 7
 
