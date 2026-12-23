@@ -32,3 +32,31 @@ https://live.duhnet.tv//S2/HLS_LIVE/cnnturknp/track_0_192/playlist.m3u8?&live=tr
 
 #EXTINF:-1 tvg-id="in3p7jng04mr97m" tvg-logo="https://dsmart-static-v2.ercdn.net/content/6/F9/12895/Thumbnail.png?v=636927788705862725" group-title="Türkiye",TRT Haber
 https://tv-trthaber.medya.trt.com.tr/master_720.m3u8
+
+#EXTINF:-1 tvg-id="edf3lp61qexxxhl" tvg-logo="https://dsmart-static-v2.ercdn.net/content/N/NI/13571/Thumbnail.png?v=636962983923810541" group-title="Türkiye",Beyaz TV
+https://beyaztv.daioncdn.net/beyaztv/beyaztv_480p.m3u8?&sid=90yoijvdq6k9&app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3
+
+#EXTINF:-1 tvg-id="cphtdpl9j70cn3a" tvg-logo="https://dsmart-static-v2.ercdn.net/content/g/tH/13726/Thumbnail.png?v=637688915842503345" group-title="Türkiye",360 TV
+https://360tv-live.lg.mncdn.com/tv360_turkmedya/live_1080p3000000kbps/index.m3u8
+
+#EXTINF:-1 tvg-id="fc29p3wbp8wkgo4" tvg-logo="https://dsmart-static-v2.ercdn.net/content/U/q8/13412/Thumbnail.png?v=636958843746603410" group-title="Türkiye",A2
+https://trkvz-live.ercdn.net/a2tv/a2tv_720p.m3u8?st=N9Ju0qi8wSoyLYLv_KGxtg&e=1798079730
+
+#EXTINF:-1 tvg-id="ql8qf4vb46o1h7t" tvg-logo="https://dsmart-static-v2.ercdn.net/content/L/oz/13722/Thumbnail.png?v=636958840911967163" group-title="Türkiye",A Haber
+https://trkvz-live.ercdn.net/ahaberhd/ahaberhd_720p.m3u8?st=pD_UY1rMFu17IMEC30s84w&e=1798080015
+
+#EXTINF:-1 tvg-id="v0kvdikxec8nngd" tvg-logo="https://dsmart-static-v2.ercdn.net/content/l/MK/11888/Thumbnail.png?v=636927786114521514" group-title="İdman",TRT Spor
+
+#EXTINF:-1 tvg-id="v25znppc6itjprw" tvg-logo="https://dsmart-static-v2.ercdn.net/content/r/qJ/13729/Thumbnail.png?v=636958841750981510" group-title="İdman",A Spor
+https://trkvz-live.daioncdn.net/aspor/aspor_1080p-1798035130000.ts?e=1798080357&st=TxfmBYeIvaK0pKrszcB9iQ
+
+#EXTINF:-1 tvg-id="1e86wcxlfqvru6z" tvg-logo="https://dsmart-static-v2.ercdn.net/content/c/_s/13870/Thumbnail.png?v=636948470239732792" group-title="Uşaq",Cartoon Network
+https://2.cdn-canlitv.com/cartoonnet__2026/12/23/14/24/37-06000.ts?anahtar=ICYnTleR9mFz5YOh10WDVA&sure=1798039497&ip=
+
+#EXTINF:-1 tvg-id="phekqx3pyw2wiiq" tvg-logo="https://dsmart-static-v2.ercdn.net/content/I/WS/13404/Thumbnail.png?v=638537872180344695" group-title="Uşaq",Minika GO
+https://trkvz-live.ercdn.net/minikago/minikago_576p.m3u8?st=GNuuxZNAhxKfACTXHH2HFA&e=1798081762
+
+#EXTINF:-1 tvg-id="52hjq0o16nwpdnq" tvg-logo="https://dsmart-static-v2.ercdn.net/content/2/Q2/13402/Thumbnail.png?v=638537872552128654" group-title="Uşaq",Minika Çocuk
+https://trkvz-live.ercdn.net/minikagococuk/minikagococuk_576p.m3u8?st=O9DZXILg9lnKKIB3v-JuZA&e=1798081582
+
+
