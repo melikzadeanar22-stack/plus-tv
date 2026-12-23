@@ -1,19 +1,19 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-name="Kanal D" group-title="Türkiyə",Kanal D
+#EXTINF:-1 tvg-id="bbwgmhsmhhoatzg" group-title="Türkiye",Kanal D
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?&sid=90yg5spy29xv&app=da2109ea-5dfe-4107-89ab-23593336ed61&ce=3
 
-#EXTINF:-1 tvg-name="Star TV" group-title="Türkiyə",Star TV
+#EXTINF:-1 tvg-id="75tz02ooforewap" group-title="Türkiye",Star TV
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=90ydshncxob1&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3
 
-#EXTINF:-1 tvg-name="ATV" group-title="Türkiyə",ATV
+#EXTINF:-1 tvg-id="2zkzbuscxwyjc4k" group-title="Türkiye",ATV
 https://trkvz-live.ercdn.net/atvhd/atvhd_480p.m3u8?st=E3BBqV4u7ZQs2cfUljHgHg&e=1798073123
 
-#EXTINF:-1 tvg-name="ATV Avrupa" group-title="Türkiyə",ATV Avrupa
+#EXTINF:-1 tvg-name="ATV Avrupa" group-title="Türkiye",ATV Avrupa
 https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=ax1UseMilgyKTAc1QI7HKg&e=1798073339
 
-#EXTINF:-1 tvg-name="NOW TV" group-title="Türkiyə",NOW TV
+#EXTINF:-1 tvg-id="m0abaihy7vla6ma" group-title="Türkiye",NOW TV
 https://nowtv-live-ad.ercdn.net/nowtv/nowtv_480p.m3u8?e=1798085758&st=Afq2hn5TXur4wmL7cN8DDA
 
-#EXTINF:-1 tvg-name="Show TV" group-title="Türkiyə",Show TV
+#EXTINF:-1 tvg-id="pvr08e5grfsebfw" group-title="Türkiye",Show TV
 https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=90yfzq5ty82y&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
