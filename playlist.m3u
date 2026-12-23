@@ -66,16 +66,16 @@ https://operativmm.az/tvs/az/stream9/stream.m3u8
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 
 #EXTINF:-1 tvg-id="IctimaiTV.az" tvg-logo="https://i.imgur.com/HzY4VMo.png" group-title="Azərbaycan",İctimai TV
-https://ictimai.tvstream.az/hls/stream6/stream.m3u8
+https://live.itv.az/itv.m3u8?bandwidth=3900&shift=0
 
 #EXTINF:-1 tvg-id="XezerTV.az@SD" tvg-logo="https://tvstream.az/assets/xezertv.jpg" group-title="Azərbaycan",Xəzər TV
-https://xezer.tvstream.az/hls/stream/main_stream.m3u8
+https://operativmm.az/tvs/xezer/stream/stream.m3u8
 
 #EXTINF:-1 tvg-id="IdmanTV.az@SD" tvg-logo="https://tvstream.az/assets/idmantv.jpg" group-title="Azərbaycan",İdman TV
-https://idman.tvstream.az/hls/stream4/stream.m3u8
+https://operativmm.az/tvs/idman/stream4/stream.m3u8
 
 #EXTINF:-1 tvg-id="BakuTV.az" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Baku_TV_%282018%29.png/500px-Baku_TV_%282018%29.png" group-title="Azərbaycan",Baku TV
-https://rtmp.baku.tv/hls/bakutv
+https://rtmp.baku.tv/hls/bakutv_1080p.m3u8
 
 #EXTINF:-1 tvg-id="KanalS.az" tvg-logo="https://i.imgur.com/W0JBoSQ.png" group-title="Azərbaycan",Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
@@ -84,16 +84,16 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 https://operativmm.az/tvs/realtv/stream2/stream.m3u8
 
 #EXTINF:-1 tvg-id="ARB.az" tvg-logo="https://upload.wikimedia.org/wikipedia/en/f/f7/ARB_Azerbaijan_Logo.png" group-title="Azərbaycan",ARB
-https://arb.tvstream.az/hls/stream5/stream.m3u8
+https://operativmm.az/tvs/arb/stream5/stream.m3u8
 
 #EXTINF:-1 tvg-id="ARB24.az" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/74/ARB_24_logo1.png" group-title="Azərbaycan",ARB 24
-https://arb24.tvstream.az/hls/stream/stream.m3u8
+https://operativmm.az/tvs/arb24/stream/stream.m3u8
 
 #EXTINF:-1 tvg-id="ArbGunes.az" tvg-logo="https://upload.wikimedia.org/wikipedia/en/f/fe/ARB_G%C3%BCn%C9%99%C5%9F_logo.png" group-title="Azərbaycan",ARB Günəş
 https://yayin2.canlitv.fun/live/arbgunes.stream/playlist.m3u8?hash=4a9596418321f5d793902a704c8fd83c
 
 #EXTINF:-1 tvg-id="SpaceTV.az" tvg-logo="https://p.rapidnas.org/img/logos/azer/spacetv.png" group-title="Azərbaycan",Space TV
-https://space.tvstream.az/hls/stream8/stream.m3u8
+https://operativmm.az/tvs/space/stream8/stream.m3u8
 
 #EXTINF:-1 tvg-id="VilayetTV.az" tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png" group-title="Azərbaycan",Vilayət TV
 https://nl.livekadeh.com/hls2/vilayet.m3u8
