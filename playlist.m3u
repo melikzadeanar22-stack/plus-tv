@@ -1,7 +1,6 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-id="bbwgmhsmhhoatzg" group-title="Türkiye",Kanal D
-https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?&sid=90yg5spy29xv&app=da2109ea-5dfe-4107-89ab-23593336ed61&ce=3
+#EXTINF:-1 tvg-id="bbwgmhsmhhoatzg" tvg-logo="https://dsmart-static-v2.ercdn.net/content/-/EU/11785/Thumbnail.png?v=636918654485335758" group-title="Türkiye",Kanal D
 
 #EXTINF:-1 tvg-id="75tz02ooforewap" group-title="Türkiye",Star TV
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=90ydshncxob1&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3
