@@ -19,14 +19,16 @@ https://nowtv-live-ad.ercdn.net/nowtv/nowtv_480p.m3u8?e=1798085758&st=Afq2hn5TXu
 https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=90yfzq5ty82y&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
 
 #EXTINF:-1 tvg-id="af0zo9et4xguwsk" tvg-logo="https://dsmart-static-v2.ercdn.net/content/Q/ou/11887/Thumbnail.png?v=636926485630162197" group-title="Türkiye",TRT 1
-https://tv-trt1.medya.trt.com.tr/master
+https://tv-trt1.medya.trt.com.tr/master_360.m3u8
 
 #EXTINF:-1 tvg-id="a8t877hb0oandbv" tvg-logo="https://dsmart-static-v2.ercdn.net/content/k/0U/13732/Thumbnail.png?v=636934334673308427" group-title="Türkiye",Kanal 7
+https://kanal7.daioncdn.net/kanal7/kanal7_1080p.m3u8?&sid=90yln8ncbuni&app=f99587ad-1637-494d-8255-da35b09d17a1&ce=3
 
 #EXTINF:-1 tvg-id="w7x32brlcz26ibb" tvg-logo="https://dsmart-static-v2.ercdn.net/content/a/WI/13727/Thumbnail.png?v=636948061871631256" group-title="Türkiye",TV8
+https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?&sid=90ylw8ttq372&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
 
 #EXTINF:-1 tvg-id="ah7mr9ol040kp3b" tvg-logo="https://dsmart-static-v2.ercdn.net/content/a/u2/11786/Thumbnail.png?v=636927793050821617" group-title="Türkiye",CNN Türk
-
-#EXTINF:-1 tvg-id="nyz5s8p798n9cqg" tvg-logo="https://dsmart-static-v2.ercdn.net/content/F/VA/13721/Thumbnail.png?v=636962982239736458" group-title="Türkiye",NTV
+https://live.duhnet.tv//S2/HLS_LIVE/cnnturknp/track_0_192/playlist.m3u8?&live=true&app=com.cnnturk&st=esgZI0nrabZoMuNa8GPQ3Q&e=1798043232
 
 #EXTINF:-1 tvg-id="in3p7jng04mr97m" tvg-logo="https://dsmart-static-v2.ercdn.net/content/6/F9/12895/Thumbnail.png?v=636927788705862725" group-title="Türkiye",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master_720.m3u8
