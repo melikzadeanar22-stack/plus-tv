@@ -1,0 +1,19 @@
+#EXTM3U
+
+#EXTINF:-1 tvg-name="Kanal D" group-title="Türkiyə",Kanal D
+https://yayin2.canlitv.fun/live/kanald.stream/playlist.m3u8?hash=5af7e9d95702ad10bd7841f47b5a2911
+
+#EXTINF:-1 tvg-name="Star TV" group-title="Türkiyə",Star TV
+# BURAYA İCAZƏLİ STAR TV M3U8 ÜNVANI
+
+#EXTINF:-1 tvg-name="ATV" group-title="Türkiyə",ATV
+# BURAYA İCAZƏLİ ATV M3U8 ÜNVANI
+
+#EXTINF:-1 tvg-name="ATV Avrupa" group-title="Türkiyə",ATV Avrupa
+# BURAYA İCAZƏLİ ATV AVRUPA M3U8 ÜNVANI
+
+#EXTINF:-1 tvg-name="NOW TV" group-title="Türkiyə",NOW TV
+# BURAYA İCAZƏLİ NOW TV M3U8 ÜNVANI
+
+#EXTINF:-1 tvg-name="Show TV" group-title="Türkiyə",Show TV
+# BURAYA İCAZƏLİ SHOW TV M3U8 ÜNVANI
