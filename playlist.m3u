@@ -98,3 +98,5 @@ https://operativmm.az/tvs/space/stream8/stream.m3u8
 #EXTINF:-1 tvg-id="VilayetTV.az" tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png" group-title="Azərbaycan",Vilayət TV
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 
+#EXTINF:-1 tvg-id="CBCSport.az" tvg-name="CBC Sport" group-title="Azərbaycan",CBC Sport
+https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8
