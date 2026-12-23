@@ -1,19 +1,19 @@
 #EXTM3U
 
 #EXTINF:-1 tvg-name="Kanal D" group-title="Türkiyə",Kanal D
-https://yayin2.canlitv.fun/live/kanald.stream/playlist.m3u8?hash=5af7e9d95702ad10bd7841f47b5a2911
+https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=90yezffkdas7&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3
 
 #EXTINF:-1 tvg-name="Star TV" group-title="Türkiyə",Star TV
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=90ydshncxob1&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3
 
 #EXTINF:-1 tvg-name="ATV" group-title="Türkiyə",ATV
-# BURAYA İCAZƏLİ ATV M3U8 ÜNVANI
+https://trkvz-live.ercdn.net/atvhd/atvhd_480p.m3u8?st=E3BBqV4u7ZQs2cfUljHgHg&e=1798073123
 
 #EXTINF:-1 tvg-name="ATV Avrupa" group-title="Türkiyə",ATV Avrupa
-# BURAYA İCAZƏLİ ATV AVRUPA M3U8 ÜNVANI
+https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=ax1UseMilgyKTAc1QI7HKg&e=1798073339
 
 #EXTINF:-1 tvg-name="NOW TV" group-title="Türkiyə",NOW TV
-# BURAYA İCAZƏLİ NOW TV M3U8 ÜNVANI
+https://nowtv-live-ad.ercdn.net/nowtv/nowtv_480p.m3u8?e=1798085758&st=Afq2hn5TXur4wmL7cN8DDA
 
 #EXTINF:-1 tvg-name="Show TV" group-title="Türkiyə",Show TV
-# BURAYA İCAZƏLİ SHOW TV M3U8 ÜNVANI
+https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=90yfzq5ty82y&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
