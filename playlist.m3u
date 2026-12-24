@@ -133,7 +133,7 @@ https://tntm.mediacdn.ru/cdn/tntmusic/tracks-v5a1/mono.ts.m3u8?filter.tracks=v1v
 M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="domashniy.ru" tvg-name="Домашний" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Domashny_logo.svg" group-title="Россия",Домашний
-M3U8_UNVANI
+https://s.tivix.co/Dak9OcEeiMlZjA34X9Tqzw/561/1798147472/index.m3u8
 
 #EXTINF:-1 tvg-id="friday.ru" tvg-name="Пятница!" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pyatnitsa_logo.svg" group-title="Россия",Пятница!
 M3U8_UNVANI
