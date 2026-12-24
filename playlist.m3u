@@ -101,3 +101,63 @@ https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8
 
 #EXTINF:-1 tvg-id="Russia24.ru" tvg-name="Россия 24" tvg-logo="https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/ac2Ok9r0f3ZyiWWHt9FKuyPsDl26KbRwft8FPXFg6EVT9oC9wz4zgxLL0IKCVuO6bjh_ut2DMKoqG0GE87juVHUsfFu0a576x06FxPDKSwafJFhq09QRGyNrvPDXIINzVhQ64zao5L9HVxhcrQWypd7gpqKf2hqcCpYgoejIw7U-oJ16kROBIAgSpHaMknkF.jpg" group-title="Россия",Россия 24
 https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
+
+#EXTINF:-1 tvg-id="1tv.ru" tvg-name="Первый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Channel_One_Russia_logo.svg" group-title="Россия",Первый канал
+https://1tv-live-gcore.servicecdn.ru/dash-live2/streams/1tv-dvr/1tvdash1-12hFrag-hd-2-20260917T112934_001692040.mp4
+
+#EXTINF:-1 tvg-id="russia1.ru" tvg-name="Россия 1" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Russia-1_logo.svg" group-title="Россия",Россия 1
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="ntv.ru" tvg-name="НТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/NTV_logo.svg" group-title="Россия",НТВ
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="ren.tv" tvg-name="РЕН ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/REN_TV_logo.svg" group-title="Россия",РЕН ТВ
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="5tv.ru" tvg-name="Пятый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pyatyj_kanal_logo.svg" group-title="Россия",Пятый канал
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="tvc.ru" tvg-name="ТВ Центр" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TV_Centre_logo.svg" group-title="Россия",ТВ Центр
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="tvzvezda.ru" tvg-name="Звезда" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zvezda_TV_logo.svg" group-title="Россия",Звезда
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="ctc.ru" tvg-name="СТС" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/STS_TV_logo.svg" group-title="Россия",СТС
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="tnt.ru" tvg-name="ТНТ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TNT_logo.svg" group-title="Россия",ТНТ
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="tv3.ru" tvg-name="ТВ-3" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TV-3_logo.svg" group-title="Россия",ТВ-3
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="domashniy.ru" tvg-name="Домашний" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Domashny_logo.svg" group-title="Россия",Домашний
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="friday.ru" tvg-name="Пятница!" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pyatnitsa_logo.svg" group-title="Россия",Пятница!
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="mir24.tv" tvg-name="МИР" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mir_TV_logo.svg" group-title="Россия",МИР
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="rbc.ru" tvg-name="РБК" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/RBC_TV_logo.svg" group-title="Россия",РБК
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="matchtv.ru" tvg-name="Матч ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Match_TV_logo.svg" group-title="Россия",Матч ТВ
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="karusel.ru" tvg-name="Карусель" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Karusel_TV_logo.svg" group-title="Россия",Карусель
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="otr.ru" tvg-name="ОТР" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/OTR_logo.svg" group-title="Россия",ОТР
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="russiak.ru" tvg-name="Россия Культура" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Russia-Kultura_logo.svg" group-title="Россия",Россия Культура
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="spas.tv" tvg-name="Спас" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Spas_TV_logo.svg" group-title="Россия",Спас
+M3U8_UNVANI
+
+#EXTINF:-1 tvg-id="muztv.ru" tvg-name="МУЗ ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Muz-TV_logo.svg" group-title="Россия",МУЗ ТВ
+M3U8_UNVANI
