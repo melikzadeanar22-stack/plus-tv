@@ -121,7 +121,7 @@ M3U8_UNVANI
 M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="tvzvezda.ru" tvg-name="Звезда" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zvezda_TV_logo.svg" group-title="Россия",Звезда
-M3U8_UNVANI
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8
 
 #EXTINF:-1 tvg-id="ctc.ru" tvg-name="СТС" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/STS_TV_logo.svg" group-title="Россия",СТС
 M3U8_UNVANI
