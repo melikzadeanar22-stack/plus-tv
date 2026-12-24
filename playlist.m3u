@@ -109,13 +109,13 @@ https://live.smotrim.ru/vgtrk/0/russia1-hd/792000_576p.m3u8
 https://cdn.ntv.ru/ntv0_foreign/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="ren.tv" tvg-name="РЕН ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/REN_TV_logo.svg" group-title="Россия",РЕН ТВ
-M3U8_UNVANI
+https://s.tivix.co/J5uiD7BgT0b4T0madb7RTA/543/1798149963/index.m3u8
 
 #EXTINF:-1 tvg-id="5tv.ru" tvg-name="Пятый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pyatyj_kanal_logo.svg" group-title="Россия",Пятый канал
-M3U8_UNVANI
+https://s.tivix.co/18PKOIvjmVB3Eb6v4rw-Tg/524/1798150352/index.m3u8
 
 #EXTINF:-1 tvg-id="tvc.ru" tvg-name="ТВ Центр" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TV_Centre_logo.svg" group-title="Россия",ТВ Центр
-M3U8_UNVANI
+https://s.tivix.co/dEjbZ2irjwua9uMgfCZJ9Q/548/1798150419/index.m3u8
 
 #EXTINF:-1 tvg-id="tvzvezda.ru" tvg-name="Звезда" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zvezda_TV_logo.svg" group-title="Россия",Звезда
 https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8
@@ -126,9 +126,6 @@ https://s.tivix.co/ItHSbYz0V1ifQI6WXe4Xig/591/1798147252/index.m3u8
 #EXTINF:-1 tvg-id="tnt.ru" tvg-name="ТНТ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TNT_logo.svg" group-title="Россия",ТНТ
 https://tntm.mediacdn.ru/cdn/tntmusic/tracks-v5a1/mono.ts.m3u8?filter.tracks=v1v2v3v4v5a1
 
-#EXTINF:-1 tvg-id="tv3.ru" tvg-name="ТВ-3" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TV-3_logo.svg" group-title="Россия",ТВ-3
-M3U8_UNVANI
-
 #EXTINF:-1 tvg-id="domashniy.ru" tvg-name="Домашний" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Domashny_logo.svg" group-title="Россия",Домашний
 https://s.tivix.co/Dak9OcEeiMlZjA34X9Tqzw/561/1798147472/index.m3u8
 
@@ -136,7 +133,7 @@ https://s.tivix.co/Dak9OcEeiMlZjA34X9Tqzw/561/1798147472/index.m3u8
 M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="mir24.tv" tvg-name="МИР" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mir_TV_logo.svg" group-title="Россия",МИР
-M3U8_UNVANI
+https://s.tivix.co/TYp99db9Ru39YhZcVvYqxw/607/1798150753/index.m3u8
 
 #EXTINF:-1 tvg-id="rbc.ru" tvg-name="РБК" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/RBC_TV_logo.svg" group-title="Россия",РБК
 M3U8_UNVANI
@@ -145,16 +142,17 @@ M3U8_UNVANI
 M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="karusel.ru" tvg-name="Карусель" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Karusel_TV_logo.svg" group-title="Россия",Карусель
-M3U8_UNVANI
-
-#EXTINF:-1 tvg-id="otr.ru" tvg-name="ОТР" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/OTR_logo.svg" group-title="Россия",ОТР
-M3U8_UNVANI
+https://s.tivix.co/EYHGSnA6b_R_TALq45oU9g/579/1798152442/index.m3u8
 
 #EXTINF:-1 tvg-id="russiak.ru" tvg-name="Россия Культура" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Russia-Kultura_logo.svg" group-title="Россия",Россия Культура
-M3U8_UNVANI
+https://s.tivix.co/IZXltiZtthVElirwGuzAQg/579/1798150893/index.m3u8
 
 #EXTINF:-1 tvg-id="spas.tv" tvg-name="Спас" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Spas_TV_logo.svg" group-title="Россия",Спас
-M3U8_UNVANI
+https://tvspas.mediacdn.ru/cdn/spas/tracks-v1a1/mono.ts.m3u8
 
-#EXTINF:-1 tvg-id="muztv.ru" tvg-name="МУЗ ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Muz-TV_logo.svg" group-title="Россия",МУЗ ТВ
-M3U8_UNVANI
+#EXTINF:-1 tvg-id="1tv.ru" tvg-name="Первый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Логотип%20«Первого%20канала».svg" group-title="Россия",Первый канал
+https://streaming.thestream.cyou/live/210-req_offset_28000000-req_window_0-2k_v5.m3u8
+
+
+#EXTINF:-1 tvg-id="tomandjerry.ru" tvg-name="Том и Джерри" tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tom%20%C3%A9s%20Jerry.png" group-title="Мультфильмы",Том и Джерри
+https://s.tivix.co/lGAJHbltIF_G6pw-89xLMg/156/1798151018/index.m3u8
