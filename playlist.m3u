@@ -106,7 +106,7 @@ https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
 https://cdn01.1internet.tv/dash-live2/streams/1tv-dvr/1tvdash1-12hFrag-hd-audio-lowres-20260917T112934_001692512.mp4
 
 #EXTINF:-1 tvg-id="russia1.ru" tvg-name="Россия 1" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Russia-1_logo.svg" group-title="Россия",Россия 1
-M3U8_UNVANI
+https://live.smotrim.ru/vgtrk/0/russia1-hd/792000_576p.m3u8
 
 #EXTINF:-1 tvg-id="ntv.ru" tvg-name="НТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/NTV_logo.svg" group-title="Россия",НТВ
 M3U8_UNVANI
