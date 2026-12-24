@@ -98,3 +98,6 @@ https://nl.livekadeh.com/hls2/vilayet.m3u8
 
 #EXTINF:-1 tvg-id="CBCSport.az" tvg-name="CBC Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/az/0/04/CBC_Sport_TV_loqo.png" group-title="Azərbaycan",CBC Sport
 https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8
+
+#EXTINF:-1 tvg-id="Russia24.ru" group-title="Россия",Россия 24
+https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
