@@ -124,7 +124,7 @@ M3U8_UNVANI
 https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8
 
 #EXTINF:-1 tvg-id="ctc.ru" tvg-name="СТС" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/STS_TV_logo.svg" group-title="Россия",СТС
-M3U8_UNVANI
+https://s.tivix.co/ItHSbYz0V1ifQI6WXe4Xig/591/1798147252/index.m3u8
 
 #EXTINF:-1 tvg-id="tnt.ru" tvg-name="ТНТ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TNT_logo.svg" group-title="Россия",ТНТ
 https://tntm.mediacdn.ru/cdn/tntmusic/tracks-v5a1/mono.ts.m3u8?filter.tracks=v1v2v3v4v5a1
