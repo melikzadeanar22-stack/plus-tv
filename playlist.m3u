@@ -127,7 +127,7 @@ M3U8_UNVANI
 M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="tnt.ru" tvg-name="ТНТ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TNT_logo.svg" group-title="Россия",ТНТ
-M3U8_UNVANI
+https://tntm.mediacdn.ru/cdn/tntmusic/tracks-v5a1/mono.ts.m3u8?filter.tracks=v1v2v3v4v5a1
 
 #EXTINF:-1 tvg-id="tv3.ru" tvg-name="ТВ-3" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/TV-3_logo.svg" group-title="Россия",ТВ-3
 M3U8_UNVANI
