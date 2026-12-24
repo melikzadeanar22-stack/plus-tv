@@ -109,7 +109,7 @@ https://cdn01.1internet.tv/dash-live2/streams/1tv-dvr/1tvdash1-12hFrag-hd-audio-
 https://live.smotrim.ru/vgtrk/0/russia1-hd/792000_576p.m3u8
 
 #EXTINF:-1 tvg-id="ntv.ru" tvg-name="НТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/NTV_logo.svg" group-title="Россия",НТВ
-M3U8_UNVANI
+https://cdn.ntv.ru/ntv0_foreign/tracks-v1a1/mono.m3u8
 
 #EXTINF:-1 tvg-id="ren.tv" tvg-name="РЕН ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/REN_TV_logo.svg" group-title="Россия",РЕН ТВ
 M3U8_UNVANI
