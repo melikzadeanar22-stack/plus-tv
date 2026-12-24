@@ -10,10 +10,10 @@ https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=90ydshncxob1&app=a20ac41
 https://trkvz-live.ercdn.net/atvhd/atvhd_1080p.m3u8?st=SUtTERQ6snLek52CExPj7A&e=1798143118
 
 #EXTINF:-1 tvg-logo="https://dsmart-static-v2.ercdn.net/content/Q/Eq/13351/Thumbnail.png?v=636932873338148072" group-title="Türkiye",ATV Avrupa
-https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=ax1UseMilgyKTAc1QI7HKg&e=1798073339
+https://trkvz-live.ercdn.net/atvavrupa/atvavrupa_576p.m3u8?st=6wz8rL9YIQYrAO5QKJvTTw&e=1798145177
 
 #EXTINF:-1 tvg-id="m0abaihy7vla6ma" tvg-logo="https://dsmart-static-v2.ercdn.net/content/2/HH/11906/Thumbnail.png?v=638433526771493494" group-title="Türkiye",NOW TV
-https://nowtv-live-ad.ercdn.net/nowtv/nowtv_480p.m3u8?e=1798085758&st=Afq2hn5TXur4wmL7cN8DDA
+https://nowtv-live-ad.ercdn.net/nowtv/nowtv_720p.m3u8?e=1798157420&st=FRE1Upabu9fT_kT5HhgRAQ
 
 #EXTINF:-1 tvg-id="pvr08e5grfsebfw" tvg-logo="https://dsmart-static-v2.ercdn.net/content/E/aM/11889/Thumbnail.png?v=636932880780190994" group-title="Türkiye",Show TV
 https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=90yfzq5ty82y&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
@@ -40,7 +40,7 @@ https://beyaztv.daioncdn.net/beyaztv/beyaztv_480p.m3u8?&sid=90yoijvdq6k9&app=fcd
 https://360tv-live.lg.mncdn.com/tv360_turkmedya/live_1080p3000000kbps/index.m3u8
 
 #EXTINF:-1 tvg-id="fc29p3wbp8wkgo4" tvg-logo="https://dsmart-static-v2.ercdn.net/content/U/q8/13412/Thumbnail.png?v=636958843746603410" group-title="Türkiye",A2
-https://trkvz-live.ercdn.net/a2tv/a2tv_720p.m3u8?st=N9Ju0qi8wSoyLYLv_KGxtg&e=1798079730
+https://trkvz-live.ercdn.net/a2tv/a2tv_720p.m3u8?st=1EavbKiTdSKz5lsxRiSyTQ&e=1798145289
 
 #EXTINF:-1 tvg-id="ql8qf4vb46o1h7t" tvg-logo="https://dsmart-static-v2.ercdn.net/content/L/oz/13722/Thumbnail.png?v=636958840911967163" group-title="Türkiye",A Haber
 https://trkvz-live.ercdn.net/ahaberhd/ahaberhd_720p.m3u8?st=pD_UY1rMFu17IMEC30s84w&e=1798080015
@@ -48,16 +48,16 @@ https://trkvz-live.ercdn.net/ahaberhd/ahaberhd_720p.m3u8?st=pD_UY1rMFu17IMEC30s8
 #EXTINF:-1 tvg-id="v0kvdikxec8nngd" tvg-logo="https://dsmart-static-v2.ercdn.net/content/l/MK/11888/Thumbnail.png?v=636927786114521514" group-title="İdman",TRT Spor
 
 #EXTINF:-1 tvg-id="v25znppc6itjprw" tvg-logo="https://dsmart-static-v2.ercdn.net/content/r/qJ/13729/Thumbnail.png?v=636958841750981510" group-title="İdman",A Spor
-https://trkvz.daioncdn.net/aspor/aspor_1080p.m3u8?e=1798084173&st=uoOKs7mTUlXWB1bHOtOaWA&sid=90yvrvyplt10&app=45f847c4-04e8-419a-a561-2ebf87084765&ce=3
+https://trkvz.daioncdn.net/aspor/aspor_1080p.m3u8?e=1798145356&st=CtZyXBh1-P2OVhkcMVjzVw&sid=911er5rz3lgl&app=45f847c4-04e8-419a-a561-2ebf87084765&ce=3
 
 #EXTINF:-1 tvg-id="1e86wcxlfqvru6z" tvg-logo="https://dsmart-static-v2.ercdn.net/content/c/_s/13870/Thumbnail.png?v=636948470239732792" group-title="Uşaq",Cartoon Network
 https://yayin2.canlitv.fun/live/cartoon-network.stream/playlist.m3u8?hash=4a9596418321f5d793902a704c8fd83c
 
 #EXTINF:-1 tvg-id="phekqx3pyw2wiiq" tvg-logo="https://dsmart-static-v2.ercdn.net/content/I/WS/13404/Thumbnail.png?v=638537872180344695" group-title="Uşaq",Minika GO
-https://trkvz-live.ercdn.net/minikago/minikago_576p.m3u8?st=GNuuxZNAhxKfACTXHH2HFA&e=1798081762
+https://trkvz-live.ercdn.net/minikago/minikago_576p.m3u8?st=_iBXWsbSYNIcQTwIoXGHBg&e=1798145447
 
 #EXTINF:-1 tvg-id="52hjq0o16nwpdnq" tvg-logo="https://dsmart-static-v2.ercdn.net/content/2/Q2/13402/Thumbnail.png?v=638537872552128654" group-title="Uşaq",Minika Çocuk
-https://trkvz-live.ercdn.net/minikagococuk/minikagococuk_576p.m3u8?st=O9DZXILg9lnKKIB3v-JuZA&e=1798081582
+https://trkvz-live.ercdn.net/minikagococuk/minikagococuk_576p.m3u8?st=s2aCsXQq9UjYBtrgE07OXA&e=1798145517
 
 #EXTINF:-1 tvg-id="AzTV.az" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Azərbaycan",AzTV
 https://operativmm.az/tvs/az/stream9/stream.m3u8
@@ -90,7 +90,7 @@ https://operativmm.az/tvs/arb/stream5/stream.m3u8
 https://operativmm.az/tvs/arb24/stream/stream.m3u8
 
 #EXTINF:-1 tvg-id="ArbGunes.az" tvg-logo="https://upload.wikimedia.org/wikipedia/en/f/fe/ARB_G%C3%BCn%C9%99%C5%9F_logo.png" group-title="Azərbaycan",ARB Günəş
-https://yayin2.canlitv.fun/live/arbgunes.stream/playlist.m3u8?hash=4a9596418321f5d793902a704c8fd83c
+https://yayin2.canlitv.fun/live/arbgunes.stream/playlist.m3u8?hash=e3514db36e9dc37cb7be66b1fcc92076
 
 #EXTINF:-1 tvg-id="SpaceTV.az" tvg-logo="https://p.rapidnas.org/img/logos/azer/spacetv.png" group-title="Azərbaycan",Space TV
 https://operativmm.az/tvs/space/stream8/stream.m3u8
