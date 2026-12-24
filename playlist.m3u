@@ -82,7 +82,7 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 https://operativmm.az/tvs/realtv/stream2/stream.m3u8
 
 #EXTINF:-1 tvg-id="ARB.az" tvg-logo="https://upload.wikimedia.org/wikipedia/en/f/f7/ARB_Azerbaijan_Logo.png" group-title="Azərbaycan",ARB
-https://operativmm.az/tvs/arb/stream5/stream.m3u8
+https://cdn04.1internet.tv/dash-live2/streams/1tv-dvr/1tvdash1-12hFrag-hd-audio-lowres-20260917T112934init.mp4
 
 #EXTINF:-1 tvg-id="ARB24.az" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/74/ARB_24_logo1.png" group-title="Azərbaycan",ARB 24
 https://operativmm.az/tvs/arb24/stream/stream.m3u8
