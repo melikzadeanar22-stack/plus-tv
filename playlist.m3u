@@ -102,9 +102,6 @@ https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/chunklist.m3u8
 #EXTINF:-1 tvg-id="Russia24.ru" tvg-name="Россия 24" tvg-logo="https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/ac2Ok9r0f3ZyiWWHt9FKuyPsDl26KbRwft8FPXFg6EVT9oC9wz4zgxLL0IKCVuO6bjh_ut2DMKoqG0GE87juVHUsfFu0a576x06FxPDKSwafJFhq09QRGyNrvPDXIINzVhQ64zao5L9HVxhcrQWypd7gpqKf2hqcCpYgoejIw7U-oJ16kROBIAgSpHaMknkF.jpg" group-title="Россия",Россия 24
 https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
 
-#EXTINF:-1 tvg-id="1tv.ru" tvg-name="Первый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Channel_One_Russia_logo.svg" group-title="Россия",Первый канал
-https://cdn01.1internet.tv/dash-live2/streams/1tv-dvr/1tvdash1-12hFrag-hd-audio-lowres-20260917T112934_001692512.mp4
-
 #EXTINF:-1 tvg-id="russia1.ru" tvg-name="Россия 1" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Russia-1_logo.svg" group-title="Россия",Россия 1
 https://live.smotrim.ru/vgtrk/0/russia1-hd/792000_576p.m3u8
 
