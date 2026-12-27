@@ -129,17 +129,8 @@ https://tntm.mediacdn.ru/cdn/tntmusic/tracks-v5a1/mono.ts.m3u8?filter.tracks=v1v
 #EXTINF:-1 tvg-id="domashniy.ru" tvg-name="Домашний" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Domashny_logo.svg" group-title="Россия",Домашний
 https://s.tivix.co/Dak9OcEeiMlZjA34X9Tqzw/561/1798147472/index.m3u8
 
-#EXTINF:-1 tvg-id="friday.ru" tvg-name="Пятница!" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pyatnitsa_logo.svg" group-title="Россия",Пятница!
-M3U8_UNVANI
-
 #EXTINF:-1 tvg-id="mir24.tv" tvg-name="МИР" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mir_TV_logo.svg" group-title="Россия",МИР
 https://s.tivix.co/TYp99db9Ru39YhZcVvYqxw/607/1798150753/index.m3u8
-
-#EXTINF:-1 tvg-id="rbc.ru" tvg-name="РБК" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/RBC_TV_logo.svg" group-title="Россия",РБК
-M3U8_UNVANI
-
-#EXTINF:-1 tvg-id="matchtv.ru" tvg-name="Матч ТВ" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Match_TV_logo.svg" group-title="Россия",Матч ТВ
-M3U8_UNVANI
 
 #EXTINF:-1 tvg-id="karusel.ru" tvg-name="Карусель" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Karusel_TV_logo.svg" group-title="Россия",Карусель
 https://s.tivix.co/EYHGSnA6b_R_TALq45oU9g/579/1798152442/index.m3u8
@@ -152,7 +143,6 @@ https://tvspas.mediacdn.ru/cdn/spas/tracks-v1a1/mono.ts.m3u8
 
 #EXTINF:-1 tvg-id="1tv.ru" tvg-name="Первый канал" tvg-logo="https://commons.wikimedia.org/wiki/Special:Redirect/file/Логотип%20«Первого%20канала».svg" group-title="Россия",Первый канал
 https://streaming.thestream.cyou/live/210-req_offset_28000000-req_window_0-2k_v5.m3u8
-
 
 #EXTINF:-1 tvg-id="tomandjerry.ru" tvg-name="Том и Джерри" tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tom%20%C3%A9s%20Jerry.png" group-title="Мультфильмы",Том и Джерри
 https://s.tivix.co/lGAJHbltIF_G6pw-89xLMg/156/1798151018/index.m3u8
