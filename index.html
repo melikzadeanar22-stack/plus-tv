@@ -49,6 +49,252 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
 <script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+<script>
+const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
+const PLAYLIST_URL = 'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
+
+const video = document.getElementById('marsVideo');
+const channelsList = document.getElementById('channelsList');
+const groupButtons = document.getElementById('groupButtons');
+const loading = document.getElementById('loading');
+const errorDiv = document.getElementById('error');
+const playerWrap = document.getElementById('playerWrap');
+const backBtn = document.getElementById('backBtn');
+
+let hls = null;
+let dashPlayer = null;
+let allChannels = [];
+let currentGroup = 'all';
+
+function getProxiedPlaylist(url) {
+  return WORKER_URL + encodeURIComponent(url);
+}
+
+function parseM3u(text) {
+  const lines = text.split(/\r?\n/);
+  const channels = [];
+  let current = null;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+
+    if (line.startsWith('#EXTINF:')) {
+      const comma = line.lastIndexOf(',');
+      const name = comma >= 0 ? line.slice(comma + 1).trim() : 'Adsız kanal';
+      const groupMatch = line.match(/group-title="([^"]*)"/);
+      const logoMatch = line.match(/tvg-logo="([^"]*)"/);
+
+      current = {
+        name,
+        group: groupMatch ? groupMatch[1] : 'Digər',
+        logo: logoMatch ? logoMatch[1] : '',
+        links: []
+      };
+    } else if (line && !line.startsWith('#') && current) {
+      current.links.push(line);
+      channels.push(current);
+      current = null;
+    }
+  }
+
+  return channels;
+}
+
+function renderGroups() {
+  const groups = [...new Set(allChannels.map(c => c.group))];
+  groupButtons.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'group-btn' + (currentGroup === 'all' ? ' active' : '');
+  allBtn.textContent = 'Bütün';
+  allBtn.onclick = () => {
+    currentGroup = 'all';
+    renderGroups();
+    renderChannels();
+  };
+  groupButtons.appendChild(allBtn);
+
+  groups.forEach(group => {
+    const btn = document.createElement('button');
+    btn.className = 'group-btn' + (currentGroup === group ? ' active' : '');
+    btn.textContent = group;
+    btn.onclick = () => {
+      currentGroup = group;
+      renderGroups();
+      renderChannels();
+    };
+    groupButtons.appendChild(btn);
+  });
+}
+
+function renderChannels() {
+  channelsList.innerHTML = '';
+  channelsList.className = 'channels-grid';
+
+  const filtered = currentGroup === 'all'
+    ? allChannels
+    : allChannels.filter(c => c.group === currentGroup);
+
+  if (!filtered.length) {
+    channelsList.innerHTML =
+      '<p style="text-align:center;padding:40px;color:#888;">Bu qrupda kanal yoxdur.</p>';
+    return;
+  }
+
+  filtered.forEach(ch => {
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.onclick = () => playChannel(ch.links);
+
+    const img = document.createElement('img');
+    img.src = ch.logo || 'https://via.placeholder.com/200x140?text=MARS+TV';
+    img.alt = ch.name;
+    img.onerror = () => {
+      img.src = 'https://via.placeholder.com/200x140?text=Logo+Yox';
+    };
+
+    const title = document.createElement('h3');
+    title.textContent = ch.name;
+
+    card.appendChild(img);
+    card.appendChild(title);
+    channelsList.appendChild(card);
+  });
+}
+
+function showError(message) {
+  errorDiv.textContent = message;
+  errorDiv.style.display = 'block';
+  console.error(message);
+}
+
+async function loadPlaylist() {
+  loading.style.display = 'block';
+  errorDiv.style.display = 'none';
+
+  try {
+    const response = await fetch(PLAYLIST_URL);
+    if (!response.ok) {
+      throw new Error('Playlist tapılmadı: ' + response.status);
+    }
+
+    const text = await response.text();
+    allChannels = parseM3u(text);
+
+    if (!allChannels.length) {
+      throw new Error('Playlistdə kanal tapılmadı.');
+    }
+
+    renderGroups();
+    renderChannels();
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+
+function stopPlayer() {
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+
+  if (dashPlayer) {
+    dashPlayer.reset();
+    dashPlayer = null;
+  }
+
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
+
+async function tryLink(url) {
+  stopPlayer();
+  errorDiv.style.display = 'none';
+
+  try {
+    const path = new URL(url).pathname.toLowerCase();
+    const finalUrl = getProxiedPlaylist(url);
+
+    // HLS — işləyən kanalların yayım üsulu saxlanılır
+    if (path.endsWith('.m3u8') || path.endsWith('.m3u')) {
+      if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(finalUrl);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal) {
+            showError('HLS yayımında xəta: ' + data.type);
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = finalUrl;
+        await video.play();
+      } else {
+        throw new Error('HLS dəstəklənmir.');
+      }
+    }
+
+    // DASH
+    else if (path.endsWith('.mpd')) {
+      dashPlayer = dashjs.MediaPlayer().create();
+      dashPlayer.initialize(video, finalUrl, true);
+    }
+
+    // MP4
+    else if (path.endsWith('.mp4')) {
+      video.src = finalUrl;
+      await video.play();
+    }
+
+    else {
+      throw new Error('Format tanınmadı: M3U8, MPD və ya MP4 olmalıdır.');
+    }
+
+    playerWrap.style.display = 'block';
+    channelsList.style.display = 'none';
+    groupButtons.style.display = 'none';
+  } catch (error) {
+    showError('Yayım açıla bilmədi: ' + error.message);
+  }
+}
+
+async function playChannel(links) {
+  if (!links || !links.length) {
+    showError('Bu kanalda yayım linki yoxdur.');
+    return;
+  }
+
+  playerWrap.style.display = 'block';
+  channelsList.style.display = 'none';
+  groupButtons.style.display = 'none';
+  errorDiv.style.display = 'none';
+
+  for (const url of links) {
+    await tryLink(url);
+    if (!errorDiv.textContent) return;
+  }
+}
+
+backBtn.onclick = () => {
+  stopPlayer();
+  playerWrap.style.display = 'none';
+  channelsList.style.display = 'grid';
+  groupButtons.style.display = 'flex';
+  errorDiv.style.display = 'none';
+};
+
+loadPlaylist();
+</script>
+</body>
+</html>
+
   // ==========================================
   // WORKER LİNKİNİZ (mütləq sonu ?u= olmalıdır)
   // ==========================================
