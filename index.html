@@ -2,58 +2,43 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<title>MARS TV - Sade Test</title>
+<title>MARS TV - Browser Test</title>
 <style>
-  body { background: #111; color: #fff; font-family: Arial; padding: 20px; }
-  button { background: #00d4ff; color: #000; border: none; padding: 12px 24px; font-size: 16px; cursor: pointer; }
-  #log { color: #ff4444; margin-top: 10px; font-size: 14px; background: #222; padding: 10px; border-radius: 6px; white-space: pre-wrap; }
-  video { width: 100%; max-width: 700px; background: #000; margin-top: 10px; display: block; }
+  body { background:#111; color:#fff; font-family:Arial; padding:20px; }
+  video { width:100%; max-width:700px; background:#000; display:block; margin-top:10px; }
+  #log { color:#ff4444; margin-top:10px; font-size:14px; background:#222; padding:10px; border-radius:6px; white-space:pre-wrap; }
+  button { background:#00d4ff; color:#000; border:none; padding:12px 24px; font-size:16px; cursor:pointer; }
 </style>
 </head>
 <body>
 
-<h2>📺 MARS TV — Sadə Test</h2>
-<button id="btn">Apple test stream-i oynat</button>
+<h2>📺 MARS TV — Brauzer Testi</h2>
+<button id="btn">Oynatmaq cəhd et</button>
 <div id="log"></div>
-<video id="v" controls autoplay playsinline></video>
+<video id="v" controls playsinline></video>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
   const btn = document.getElementById('btn');
   const log = document.getElementById('log');
   const v = document.getElementById('v');
-  let hls = null;
 
   function yaz(msg) {
     log.textContent += msg + "\n";
     console.log(msg);
   }
 
-  btn.onclick = async () => {
+  btn.onclick = () => {
     log.textContent = '';
     const url = 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example/fmp4/fmp4.m3u8';
-    yaz('Test linki: ' + url);
-
-    if (hls) { hls.destroy(); hls = null; }
-
-    if (Hls.isSupported()) {
-      hls = new Hls();
-      hls.loadSource(url);
-      hls.attachMedia(v);
-
-      hls.on(Hls.Events.ERROR, (e, data) => {
-        if (data.fatal) {
-          yaz('HLS XƏTA: ' + (data.message || 'bilinməyən'));
-          console.error(data);
-        }
-      });
-
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        yaz('Manifest düzəldildi, video başlanmalıdır...');
-      });
-    } else {
-      v.src = url;
-    }
+    yaz('Link: ' + url);
+    
+    v.src = url;
+    v.play().then(() => {
+      yaz('✅ Video başladı!');
+    }).catch(err => {
+      yaz('❌ Oynatma xətası: ' + err.message);
+      console.error(err);
+    });
   };
 </script>
 
