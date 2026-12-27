@@ -48,6 +48,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
+  // ==========================================
+  // WORKER LİNKİNİZ (sonu ?u= olmalıdır)
+  // ==========================================
   const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
 
   const video = document.getElementById('marsVideo');
@@ -60,24 +63,27 @@
 
   let hls = null;
   let currentGroup = 'all';
-  let blobUrl = null; // əvvəlki blob-u silmək üçün
+  let blobUrl = null;
 
   const channels = [
-    { id: 1, name: 'ATV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ATV', links: ['https://example.com/atv.m3u8'], useWorker: true },
-    { id: 2, name: 'İTV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ITV', links: ['https://example.com/itv.m3u8'], useWorker: true },
-    { id: 3, name: 'CBC Sport', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=CBC+Sport', links: ['https://example.com/cbcsport.m3u8'], useWorker: true },
-    { id: 4, name: 'Space TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Space+TV', links: ['https://example.com/spacetv.m3u8'], useWorker: true },
-    { id: 5, name: 'Xəzər TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Xəzər+TV', links: ['https://example.com/xazar.m3u8'], useWorker: true },
+    // Azərbaycan
+    { id: 1, name: 'ATV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ATV', links: ['https://example.com/atv.m3u8'], useWorker: false },
+    { id: 2, name: 'İTV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ITV', links: ['https://example.com/itv.m3u8'], useWorker: false },
+    { id: 3, name: 'CBC Sport', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=CBC+Sport', links: ['https://example.com/cbcsport.m3u8'], useWorker: false },
+    { id: 4, name: 'Space TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Space+TV', links: ['https://example.com/spacetv.m3u8'], useWorker: false },
+    { id: 5, name: 'Xəzər TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Xəzər+TV', links: ['https://example.com/xazar.m3u8'], useWorker: false },
 
-    { id: 6, name: 'TRT 1', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=TRT+1', links: ['https://example.com/trt1.m3u8'], useWorker: true },
+    // Türkiyə
+    { id: 6, name: 'TRT 1', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=TRT+1', links: ['https://example.com/trt1.m3u8'], useWorker: false },
     { id: 7, name: 'STAR TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=STAR+TV', 
       links: ['https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=91cgpdyimg2x&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3'], 
-      useWorker: true 
+      useWorker: false 
     },
-    { id: 8, name: 'Kanal D', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Kanal+D', links: ['https://example.com/kanald.m3u8'], useWorker: true },
-    { id: 9, name: 'Show TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Show+TV', links: ['https://example.com/showtv.m3u8'], useWorker: true },
-    { id: 10, name: 'NOW TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=NOW+TV', links: ['https://example.com/nowtv.m3u8'], useWorker: true },
+    { id: 8, name: 'Kanal D', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Kanal+D', links: ['https://example.com/kanald.m3u8'], useWorker: false },
+    { id: 9, name: 'Show TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Show+TV', links: ['https://example.com/showtv.m3u8'], useWorker: false },
+    { id: 10, name: 'NOW TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=NOW+TV', links: ['https://example.com/nowtv.m3u8'], useWorker: false },
 
+    // Rusiya
     { id: 11, name: 'Первый канал', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=Perviy', links: ['https://example.com/channel1.m3u8'], useWorker: true },
     { id: 12, name: 'Россия 24', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=Rossiya+24', 
       links: ['https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8'], 
@@ -86,7 +92,7 @@
     { id: 13, name: 'НТВ', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=NTV', links: ['https://example.com/ntv.m3u8'], useWorker: true }
   ];
 
-  // M3U8-ni Worker-dən oxuyar və içindəki linkləri də Workerdən keçiririk
+  // M3U8-ni Worker-dən oxuyar və içindəki segment linklərini də Workerdən keçiririk
   async function getProxiedPlaylist(rawUrl) {
     const resp = await fetch(WORKER_URL + encodeURIComponent(rawUrl));
     if (!resp.ok) throw new Error('M3U yüklənmədi: ' + resp.status);
