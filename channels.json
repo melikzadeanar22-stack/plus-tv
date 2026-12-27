@@ -1,8 +1,119 @@
-{
-  "channels": [
-    {
-      "name": "Kanal D",
-      "url": "https://yayin2.canlitv.fun/live/kanald.stream/playlist.m3u8?hash=5af7e9d95702ad10bd7841f47b5a2911"
-    }
-  ]
-}
+[
+  {
+    "id": 1,
+    "name": "ATV",
+    "group": "Azərbaycan",
+    "logo": "https://via.placeholder.com/200x140?text=ATV",
+    "links": [
+      "https://sizin-atv-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "İTV",
+    "group": "Azərbaycan",
+    "logo": "https://via.placeholder.com/200x140?text=ITV",
+    "links": [
+      "https://sizin-itv-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "CBC Sport",
+    "group": "Azərbaycan",
+    "logo": "https://via.placeholder.com/200x140?text=CBC+Sport",
+    "links": [
+      "https://sizin-cbc-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Space TV",
+    "group": "Azərbaycan",
+    "logo": "https://via.placeholder.com/200x140?text=Space+TV",
+    "links": [
+      "https://sizin-space-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Xəzər TV",
+    "group": "Azərbaycan",
+    "logo": "https://via.placeholder.com/200x140?text=Xəzər+TV",
+    "links": [
+      "https://sizin-xazar-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "TRT 1",
+    "group": "Türkiyə",
+    "logo": "https://via.placeholder.com/200x140?text=TRT+1",
+    "links": [
+      "https://sizin-trt1-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "STAR TV",
+    "group": "Türkiyə",
+    "logo": "https://via.placeholder.com/200x140?text=STAR+TV",
+    "links": [
+      "https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=91cgpdyimg2x&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Kanal D",
+    "group": "Türkiyə",
+    "logo": "https://via.placeholder.com/200x140?text=Kanal+D",
+    "links": [
+      "https://sizin-kanald-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Show TV",
+    "group": "Türkiyə",
+    "logo": "https://via.placeholder.com/200x140?text=Show+TV",
+    "links": [
+      "https://sizin-showtv-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "NOW TV",
+    "group": "Türkiyə",
+    "logo": "https://via.placeholder.com/200x140?text=NOW+TV",
+    "links": [
+      "https://sizin-nowtv-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Первый канал",
+    "group": "Rusiya",
+    "logo": "https://via.placeholder.com/200x140?text=Perviy",
+    "links": [
+      "https://sizin-perviy-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Россия 24",
+    "group": "Rusiya",
+    "logo": "https://via.placeholder.com/200x140?text=Rossiya+24",
+    "links": [
+      "https://sizin-rossiya-linkiniz.m3u8"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "НТВ",
+    "group": "Rusiya",
+    "logo": "https://via.placeholder.com/200x140?text=NTV",
+    "links": [
+      "https://sizin-ntv-linkiniz.m3u8"
+    ]
+  }
+]
