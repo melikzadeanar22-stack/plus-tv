@@ -68,23 +68,8 @@
   let blobUrl = null;
 
   // M3U8-ni Worker-dən oxuyar, içindəki segment linklərini də Workerdən keçiririk
- async function getProxiedPlaylist(rawUrl) {
-  const resp = await fetch(
-    WORKER_URL + encodeURIComponent(rawUrl)
-  );
-
-  if (!resp.ok) {
-    throw new Error('M3U8 yüklənmədi: ' + resp.status);
-  }
-
-  const text = await resp.text();
-
-  const blob = new Blob([text], {
-    type: 'application/vnd.apple.mpegurl'
-  });
-
-  blobUrl = URL.createObjectURL(blob);
-  return blobUrl;
+async function getProxiedPlaylist(rawUrl) {
+  return WORKER_URL + encodeURIComponent(rawUrl);
 }
 
   // M3U faylını ayırır
