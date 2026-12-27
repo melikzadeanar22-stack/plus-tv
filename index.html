@@ -1,449 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MARS TV</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
-<script src="channels.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;color:white;font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 58% 5%,#a51b12 0%,#48100e 22%,transparent 48%),
- radial-gradient(ellipse at 50% 100%,#68100c,transparent 48%),
- #08070b;
- min-height:100vh;
-}
-header{
- height:145px;padding:25px 5.5%;
- display:flex;align-items:center;justify-content:space-between;
- background:linear-gradient(90deg,#090609dd,#170909aa);
- border-bottom:1px solid #6d2424;
-}
-.logo{
- font-size:48px;font-weight:900;font-style:italic;
- letter-spacing:-2px;text-shadow:0 2px 8px #000;
-}
-.logo span{
- background:#d71920;padding:3px 13px;border-radius:8px;
- color:white;font-style:normal;
-}
-.top-links{display:flex;gap:35px;margin-top:12px;color:#bbb;font-size:14px}
-.top-right{display:flex;align-items:center;gap:24px;color:#ddd}
-.top-right .time{font-size:25px;font-weight:bold}
-.top-icon{font-size:25px}
-.container{max-width:1600px;margin:auto;padding:18px 28px}
-.layout{
- display:grid;grid-template-columns:260px minmax(400px,1fr) 330px;
- gap:24px;align-items:start
-}
-.sidebar{display:flex;flex-direction:column;gap:8px}
-.menu-btn{
- width:100%;padding:15px 18px;text-align:left;
- color:#eee;background:#100d10dd;
- border:1px solid #493333;border-radius:13px;
- font-size:17px;cursor:pointer;
-}
-.menu-btn:hover,.menu-btn.active{
- background:linear-gradient(90deg,#a90000,#f52a2a);
- border-color:#ff6b6b;
- box-shadow:0 0 18px #e21b1b99;
-}
-.center{min-width:0}
-.player{
- background:#08090d;border:2px solid #e52a2a;
- border-radius:20px;overflow:hidden;
- box-shadow:0 0 22px #b71e1e88;
-}
-.player-head{
- height:58px;padding:15px 24px;
- display:flex;align-items:center;justify-content:space-between;
- background:#101016;font-size:18px;font-weight:bold
-}
-.live-label{color:#ff3333}
-#screen{
- width:100%;aspect-ratio:16/9;
- background:#050505;display:none
-}
-.placeholder{
- width:100%;aspect-ratio:16/9;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 45%,#263b58 0%,#101b2c 45%,#07090f 80%);
-}
-.placeholder:before{
- content:"";position:absolute;width:390px;height:390px;
- border-radius:50%;right:-120px;top:-240px;
- background:radial-gradient(circle at 35% 35%,#ff563a,#bd1713 45%,#360908 75%);
- box-shadow:0 0 65px #f22a1c88;
-}
-.placeholder:after{
- content:"";position:absolute;bottom:0;left:0;right:0;height:34%;
- background:linear-gradient(transparent,#05070c);
-}
-.placeholder strong{
- position:relative;z-index:1;font-size:42px;
- letter-spacing:8px;text-shadow:0 3px 12px #000
-}
-.placeholder small{position:relative;z-index:1;color:#ddd;margin-top:14px}
-#status{
- padding:13px;text-align:center;background:#080609;
- color:#69c9ff;min-height:44px;font-size:14px
-}
-.section-title{font-size:23px;margin:22px 0 14px}
-.popular{
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px
-}
-.popular-card{
- min-width:0;min-height:105px;padding:18px 5px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;cursor:pointer;
- border:1px solid #a52c2c;border-radius:13px;
- background:linear-gradient(145deg,#18151b,#09090d);
- font-size:19px;font-weight:bold;
-}
-.popular-card:hover{border-color:#ff4545;box-shadow:0 0 15px #f22}
-.popular-card small{font-size:11px;color:#aaa;margin-top:7px}
-.right-panel{
- border:1px solid #a52a2a;border-radius:18px;
- background:#0c090cdd;overflow:hidden;
- box-shadow:0 0 15px #a51c1c44
-}
-.right-title{
- padding:20px;font-size:21px;font-weight:bold;
- border-bottom:1px solid #442323
-}
-.right-channel{
- display:flex;align-items:center;gap:13px;
- padding:16px 14px;border-bottom:1px solid #332326;
- cursor:pointer
-}
-.right-channel:hover{background:#281315}
-.channel-logo{
- width:58px;height:48px;display:flex;align-items:center;
- justify-content:center;border-radius:9px;
- background:#171b26;color:#39c9ff;font-size:16px;font-weight:900
-}
-.channel-details{flex:1;min-width:0}
-.channel-details strong{display:block;font-size:16px}
-.channel-details small{display:block;color:#aaa;margin-top:5px}
-.onair{
- color:white;background:#bd1717;border-radius:20px;
- padding:5px 9px;font-size:11px
-}
-.all-channels{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:12px;margin-top:15px
-}
-.channel-card{
- padding:17px 10px;text-align:center;cursor:pointer;
- background:#12121a;border:1px solid #38303a;border-radius:12px
-}
-.channel-card:hover{border-color:#ff3939}
-.channel-card h3{margin:5px 0 9px}
-.channel-card p{margin:0;color:#aaa;font-size:13px}
-.bottom-bar{
- margin-top:30px;padding:17px 12px;
- display:flex;justify-content:space-between;align-items:center;
- border-top:1px solid #702020;color:#bbb
-}
-.bottom-brand{font-weight:bold;color:white}
-.system-info{display:flex;gap:22px;align-items:center}
-footer{text-align:center;padding:15px;color:#777}
-@media(max-width:1100px){
- .layout{grid-template-columns:200px minmax(0,1fr)}
- .right-panel{grid-column:1/-1}
- .right-list{display:grid;grid-template-columns:repeat(2,1fr)}
- .popular{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:650px){
- header{height:auto;padding:18px;display:block}
- .logo{font-size:35px}
- .top-right{display:none}
- .top-links{gap:18px;font-size:12px}
- .container{padding:12px}
- .layout{grid-template-columns:1fr;gap:15px}
- .sidebar{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
- .menu-btn{font-size:13px;padding:12px 8px}
- .right-panel{grid-column:auto}
- .right-list{display:block}
- .popular{grid-template-columns:repeat(3,1fr)}
- .popular-card{font-size:14px;min-height:85px}
- .placeholder strong{font-size:27px}
- .bottom-bar{font-size:12px;gap:10px;flex-wrap:wrap}
- .system-info{gap:10px}
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #111; color: #fff; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  header { text-align: center; padding: 20px; border-bottom: 2px solid #00d4ff; margin-bottom: 20px; }
+  header h1 { color: #00d4ff; }
+  .loading { text-align: center; padding: 60px; font-size: 18px; color: #00d4ff; display: none; }
+  .error { text-align: center; padding: 20px; color: #ff4444; background: #2a0000; border-radius: 8px; margin-bottom: 20px; display: none; }
+  .group-title { font-size: 20px; margin: 25px 0 10px; color: #00d4ff; border-bottom: 1px solid #444; padding-bottom: 5px; }
+  .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+  .channel-card { background: #222; border: 1px solid #444; border-radius: 8px; overflow: hidden; cursor: pointer; transition: 0.2s; }
+  .channel-card:hover { transform: scale(1.05); border-color: #00d4ff; }
+  .channel-card img { width: 100%; height: 130px; object-fit: cover; background: #000; display: block; }
+  .channel-card h3 { padding: 10px; font-size: 15px; text-align: center; }
+  .player-area { margin-top: 30px; background: #000; border-radius: 8px; overflow: hidden; display: none; }
+  .player-area video { width: 100%; height: auto; display: block; background: #000; }
+  .back-btn { background: #00d4ff; color: #000; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; margin: 20px 0; display: none; }
+  .back-btn:hover { background: #00b8e6; }
 </style>
 </head>
-
 <body>
 
-<header>
- <div>
-  <div class="logo">MARS <span>TV</span></div>
-  <div class="top-links">
-   <span>CANLI TV</span><span>FİLMLƏR</span><span>SERİALLAR</span>
-  </div>
- </div>
- <div class="top-right">
-  <div><div class="time" id="clock">21:47</div><small id="date"></small></div>
-  <span class="top-icon">⌕</span>
-  <span class="top-icon">♧</span>
-  <span class="top-icon">⚙</span>
-  <span class="top-icon">◉</span>
- </div>
-</header>
-
 <div class="container">
-<div class="layout">
+  <header>
+    <h1>📺 MARS TV</h1>
+    <p>Azərbaycan • Türkiyə • Rusiya kanalları</p>
+  </header>
 
-<aside class="sidebar">
- <button class="menu-btn active" onclick="filterChannels('Hamısı',this)">▣　Canlı TV</button>
- <button class="menu-btn" onclick="filterChannels('Azərbaycan',this)">🇦🇿　Azərbaycan</button>
- <button class="menu-btn" onclick="filterChannels('Türkiyə',this)">🇹🇷　Türkiyə</button>
- <button class="menu-btn" onclick="filterChannels('Rusiya',this)">🇷🇺　Rusiya</button>
- <button class="menu-btn" onclick="filterChannels('İdman',this)">⚽　İdman</button>
- <button class="menu-btn" onclick="filterChannels('Xəbərlər',this)">▤　Xəbərlər</button>
- <button class="menu-btn" onclick="filterChannels('Filmlər',this)">▣　Filmlər</button>
- <button class="menu-btn" onclick="filterChannels('Uşaqlar',this)">♙　Uşaqlar</button>
-</aside>
+  <div id="loading" class="loading">Kanallar yüklənir...</div>
+  <div id="error" class="error"></div>
 
-<main class="center">
- <div class="player" ondblclick="toggleFullscreen()">
-  <div class="player-head">
-   <span id="playing">● CANLI YAYIM</span>
-   <span class="live-label">● CANLI</span>
- <button id="fullscreenBtn"
-onclick="toggleFullscreen()"
-style="display:none;cursor:pointer;">
-⛶ Tam ekran
-</button>
+  <button class="back-btn" id="backBtn">← Kanallara qayıt</button>
+
+  <div id="channelsList"></div>
+
+  <div class="player-area" id="playerArea">
+    <video id="marsVideo" controls autoplay playsinline></video>
   </div>
-  <div class="placeholder" id="placeholder">
-   <strong>MARS TV</strong>
-   <small>Bütün kanallar bir ekranda</small>
-  </div>
-  <video id="screen" controls playsinline></video>
-  
-
-<div id="starFrameBox" style="display:none; width:100%; height:420px; overflow:hidden; position:relative;">
-  <iframe id="youtubeScreen"
-    src=""
-   style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen>
-  </iframe>
 </div>
 
-  <div id="status">İzləmək istədiyiniz kanalı seçin.</div>
- </div>
-
- <div class="section-title">🔥 Populyar Kanallar</div>
- <div class="popular" id="popularList"></div>
-
- <div class="section-title">Bütün kanallar</div>
- <div class="all-channels" id="channelList"></div>
-</main>
-
-<aside class="right-panel">
- <div class="right-title">▣　İndi efirdə</div>
- <div class="right-list" id="rightList"></div>
-</aside>
-
-</div>
-
-<div class="bottom-bar">
- <div><span style="color:red">▰▰▰</span>　<span class="bottom-brand">MARS TV</span>　—　Bütün kanallar bir ekranda</div>
- <div class="system-info"><span>◉ Wi-Fi</span><span>▣ HD</span><span>720p</span><span>⛶</span></div>
-</div>
-</div>
-
-<footer>MARS TV © 2026</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-const data = window.channels;
-let currentHls=null;
- fetch("https://melikzadeanar22-stack.github.io/plus-tv/channels.json")
-.then(r => r.json())
-.then(result => {
-  result.channels.forEach(updated => {
-    const ch = data.find(c => c.name === updated.name);
-    if (ch && updated.url.startsWith("https://") &&
-        !updated.url.includes("BURAYA")) {
-      ch.url = updated.url;
+  // ==========================================
+  // BURADA OZUNIZIN WORKER LİNKINIZI YAZIN
+  // ==========================================
+  const WORKER_URL = 'https://izin-adi.workers.dev?u='; // Cloudflare Worker linki
+
+  const RAW_M3U_URL = 'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
+
+  const video = document.getElementById('marsVideo');
+  const channelsList = document.getElementById('channelsList');
+  const loading = document.getElementById('loading');
+  const errorDiv = document.getElementById('error');
+  const playerArea = document.getElementById('playerArea');
+  const backBtn = document.getElementById('backBtn');
+
+  let hls = null;
+  let allChannels = [];
+
+  // M3U8 linkini Workerdən sonra çağırır (CORS problemi olmaz)
+  function proxify(u) {
+    return WORKER_URL + encodeURIComponent(u);
+  }
+
+  function parseM3u(text) {
+    const lines = text.split('\n');
+    const channels = [];
+    let current = null;
+
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i].trim();
+
+      if (line.startsWith('#EXTINF:')) {
+        const parts = line.split(',');
+        const name = parts[parts.length - 1].trim();
+        const logoMatch = line.match(/tvg-logo="([^"]+)"/);
+        const logo = logoMatch ? logoMatch[1] : '';
+        const groupMatch = line.match(/group-title="([^"]+)"/);
+        const group = groupMatch ? groupMatch[1] : 'Digər';
+
+        current = { name, logo, group, links: [] };
+      } 
+      else if (line && !line.startsWith('#') && current) {
+        current.links.push(line);
+        channels.push(current);
+        current = null;
+      }
     }
-  });
-})
-.catch(err => console.log("Yeniləmə xətası:", err));
-setInterval(() => {
-  fetch("https://melikzadeanar22-stack.github.io/plus-tv/channels.json?t=" + Date.now())
-    .then(r => r.json())
-    .then(result => {
-      result.channels.forEach(updated => {
-        const ch = data.find(c => c.name === updated.name);
-        if (ch && updated.url.startsWith("https://")) {
-          ch.url = updated.url;
-        }
+    return channels;
+  }
+
+  function renderChannels(channels) {
+    channelsList.innerHTML = '';
+    const groups = {};
+
+    channels.forEach(ch => {
+      if (!groups[ch.group]) groups[ch.group] = [];
+      groups[ch.group].push(ch);
+    });
+
+    // Ülkələrin sırası
+    const order = ['Azərbaycan', 'Türkiyə', 'Rusiya', 'Digər'];
+    const sortedGroups = {};
+    order.forEach(g => { if (groups[g]) sortedGroups[g] = groups[g]; });
+    Object.keys(groups).forEach(g => { if (!sortedGroups[g]) sortedGroups[g] = groups[g]; });
+
+    for (const [group, items] of Object.entries(sortedGroups)) {
+      const groupEl = document.createElement('div');
+      groupEl.className = 'group-title';
+      groupEl.textContent = group;
+      channelsList.appendChild(groupEl);
+
+      const grid = document.createElement('div');
+      grid.className = 'channels-grid';
+
+      items.forEach(ch => {
+        const card = document.createElement('div');
+        card.className = 'channel-card';
+        card.onclick = () => playChannel(ch.links.map(l => proxify(l)));
+
+        const imgUrl = ch.logo ? ch.logo : 'https://via.placeholder.com/200x130?text=Logo+Yox';
+        card.innerHTML = `<img src="${imgUrl}" alt="${ch.name}" onerror="this.src='https://via.placeholder.com/200x130?text=Logo+Yox'"><h3>${ch.name}</h3>`;
+        grid.appendChild(card);
       });
-    })
-    .catch(err => console.log("Yeniləmə xətası:", err));
-}, 60000);
-function stopPlayer(){
- const video=document.getElementById("screen");
- if(currentHls){currentHls.destroy();currentHls=null;}
- video.pause();video.removeAttribute("src");video.load();
- video.style.display="none";
- document.getElementById("placeholder").style.display="flex";
-}
 
-function playChannel(channel){
- 
-const video=document.getElementById("screen");
-const status=document.getElementById("status");
-const youtubeScreen=document.getElementById("youtubeScreen");
-stopPlayer();
-
-const starFrameBox=document.getElementById("starFrameBox");
- starFrameBox.style.display="none";
-youtubeScreen.style.display="none";
- document.getElementById("fullscreenBtn").style.display="none";
-youtubeScreen.src="";
-
-
- document.getElementById("playing").textContent=channel.name;
- status.textContent="Yayım yoxlanılır...";
-
-if(channel.name==="Star TV"){
-    document.getElementById("placeholder").style.display="none";
-    video.style.display="none";
-    starFrameBox.style.display="block";
-youtubeScreen.style.display="block";
-    document.getElementById("fullscreenBtn").style.display="block";
-
-   youtubeScreen.src="https://www.youtube.com/embed/82O6yOy_XwE?autoplay=1&rel=0";
-
-    status.textContent="YouTube";
-    return;
-}
-
- 
-if(!channel.url || !channel.url.includes(".m3u8") || channel.url.includes("...")){
-  status.textContent="Bu kanalın tam yayım ünvanı əlavə edilməlidir.";
-  return;
- }
-
- document.getElementById("placeholder").style.display="none";
- video.style.display="block";
-
- if(Hls.isSupported()){
-  currentHls=new Hls({
-   enableWorker:true,
-   lowLatencyMode:false,
-   manifestLoadingTimeOut:15000,
-   manifestLoadingMaxRetry:2,
-   levelLoadingMaxRetry:2,
-   fragLoadingMaxRetry:3
-  });
-  currentHls.attachMedia(video);
-  currentHls.on(Hls.Events.MEDIA_ATTACHED,()=>currentHls.loadSource(channel.url));
-  currentHls.on(Hls.Events.MANIFEST_PARSED,()=>{
-   status.textContent="Yayım hazırdır.";
-   video.play().catch(()=>status.textContent="İzləmək üçün PLAY düyməsinə basın.");
-  });
-  currentHls.on(Hls.Events.ERROR,(event,error)=>{
-   if(!error.fatal)return;
-   status.textContent="XƏTA: "+error.details+" | HTTP: "+(error.response?.code||0);
-   if(error.type===Hls.ErrorTypes.MEDIA_ERROR)currentHls.recoverMediaError();
-   else{currentHls.destroy();currentHls=null;}
-  });
- }else if(video.canPlayType("application/vnd.apple.mpegurl")){
-  video.src=channel.url;
-  video.addEventListener("loadedmetadata",()=>{
-   status.textContent="Yayım hazırdır.";video.play().catch(()=>{});
-  },{once:true});
-  video.addEventListener("error",()=>status.textContent="Brauzer yayımı yükləyə bilmədi.",{once:true});
- }else status.textContent="Bu brauzer HLS yayımını dəstəkləmir.";
-}
-
-function toggleFullscreen(){
-    const player=document.querySelector(".player");
-
-    if(!document.fullscreenElement){
-        player.requestFullscreen().catch(()=>{});
-    }else{
-        document.exitFullscreen();
+      channelsList.appendChild(grid);
     }
-}
+  }
 
-function createChannelCard(channel){
- const card=document.createElement("div");
- card.className="channel-card";
- const h=document.createElement("h3");h.textContent=channel.name;
- const p=document.createElement("p");p.textContent=channel.country;
- card.append(h,p);card.onclick=()=>playChannel(channel);
- return card;
-}
+  function showError(msg) {
+    errorDiv.textContent = msg;
+    errorDiv.style.display = 'block';
+    console.error(msg);
+  }
 
-function renderChannels(channels){
- const list=document.getElementById("channelList");
- list.innerHTML="";
- channels.forEach(c=>list.appendChild(createChannelCard(c)));
-}
+  async function loadPlaylist() {
+    loading.style.display = 'block';
+    try {
+      // M3U playlistini də Workerdən oxuyuruq (agar GitHub CORS versə)
+      const m3uUrl = WORKER_URL + encodeURIComponent(RAW_M3U_URL);
+      const res = await fetch(m3uUrl);
+      if (!res.ok) throw new Error('M3U faylı tapılmadı: ' + res.status);
+      const text = await res.text();
+      allChannels = parseM3u(text);
+      if (allChannels.length === 0) throw new Error('Heç bir kanal tapılmadı.');
+      renderChannels(allChannels);
+      loading.style.display = 'none';
+    } catch (e) {
+      loading.style.display = 'none';
+      showError(e.message);
+    }
+  }
 
-function filterChannels(country,button){
- document.querySelectorAll(".menu-btn").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(country==="İdman")renderChannels(data.filter(c=>c.name.includes("Sport")||c.name.includes("İdman")));
- else if(country==="Xəbərlər")renderChannels(data.filter(c=>["AzTV","ARB 24","Baku TV","REAL TV","İTV"].includes(c.name)));
- else if(country==="Filmlər"||country==="Uşaqlar")renderChannels([]);
- else renderChannels(country==="Hamısı"?data:data.filter(c=>c.country===country));
-}
+  function playChannel(links) {
+    if (!links || links.length === 0) {
+      alert('Bu kanalda yayım linki yoxdur.');
+      return;
+    }
 
-function makeSideChannel(channel){
- const item=document.createElement("div");item.className="right-channel";
- const logo=document.createElement("div");logo.className="channel-logo";
- logo.textContent=channel.name.slice(0,4);
- const details=document.createElement("div");details.className="channel-details";
- const name=document.createElement("strong");name.textContent=channel.name;
- const desc=document.createElement("small");desc.textContent=channel.country;
- details.append(name,desc);
- const live=document.createElement("span");live.className="onair";live.textContent="CANLI";
- item.append(logo,details,live);item.onclick=()=>playChannel(channel);
- return item;
-}
+    playerArea.style.display = 'block';
+    channelsList.style.display = 'none';
+    backBtn.style.display = 'inline-block';
+    errorDiv.style.display = 'none';
 
-function renderSide(){
- const right=document.getElementById("rightList");
- const popular=document.getElementById("popularList");
- right.innerHTML="";popular.innerHTML="";
+    let currentIdx = 0;
 
- const featuredNames=["AzTV","İTV","ARB TV","ATV"];
- const featured=featuredNames.map(n=>data.find(c=>c.name===n)).filter(Boolean);
- featured.forEach(c=>right.appendChild(makeSideChannel(c)));
+    function tryLink(url) {
+      if (hls) { hls.destroy(); hls = null; }
+      video.src = '';
+      video.load();
 
- const popularNames=["AzTV","İTV","ARB TV","ATV","REAL TV","Baku TV"];
- popularNames.forEach(n=>{
-  const c=data.find(x=>x.name===n);if(!c)return;
-  const card=document.createElement("div");card.className="popular-card";
-  card.textContent=n;
-  const small=document.createElement("small");small.textContent="HD";
-  card.append(small);card.onclick=()=>playChannel(c);
-  popular.append(card);
- });
-}
+      if (Hls.isSupported()) {
+        hls = new Hls({ enableWorker: true });
+        hls.loadSource(url);
+        hls.attachMedia(video);
 
-function updateClock(){
- const now=new Date();
- document.getElementById("clock").textContent=now.toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"});
- document.getElementById("date").textContent=now.toLocaleDateString("az-AZ",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
-}
-updateClock();setInterval(updateClock,30000);
-renderChannels(data);renderSide();
+        hls.on(Hls.Events.ERROR, function (event, data) {
+          if (data.fatal) {
+            currentIdx++;
+            if (currentIdx < links.length) {
+              tryLink(links[currentIdx]); // ikinci linkə çalış
+            } else {
+              showError('Bu kanalda heç bir link işləmir.');
+            }
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = url;
+        video.play().catch(() => {});
+      } else {
+        showError('Bu brauzer HLS-y dəstəkləymir.');
+      }
+    }
+
+    tryLink(links[0]);
+  }
+
+  backBtn.onclick = () => {
+    if (hls) { hls.destroy(); hls = null; }
+    video.src = '';
+    video.load();
+    playerArea.style.display = 'none';
+    channelsList.style.display = 'block';
+    backBtn.style.display = 'none';
+    errorDiv.style.display = 'none';
+  };
+
+  loadPlaylist();
 </script>
+
 </body>
 </html>
