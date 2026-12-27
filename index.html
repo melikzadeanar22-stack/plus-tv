@@ -46,10 +46,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-  // ==========================================
-  // OZUNIZIN WORKER LİNKINIZI BURADA YAZIN
-  // Sonu ?u= ile bitmelidir!
-  // ==========================================
   const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
 
   const RAW_M3U_URL = 'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
@@ -110,6 +106,9 @@
       return a.localeCompare(b);
     });
 
+    console.log('Tapılan qruplar:', groupNames);
+    console.log('Tapılan kanallar:', channels);
+
     for (const group of groupNames) {
       const items = groups[group];
 
@@ -145,6 +144,7 @@
     loading.style.display = 'block';
     try {
       const m3uUrl = WORKER_URL + encodeURIComponent(RAW_M3U_URL);
+      console.log('M3U yüklənir:', m3uUrl);
       const res = await fetch(m3uUrl);
       if (!res.ok) throw new Error('M3U faylı tapılmadı: ' + res.status);
       const text = await res.text();
@@ -172,6 +172,7 @@
     let currentIdx = 0;
 
     function tryLink(url) {
+      console.log('Oynatılır:', url);
       if (hls) { hls.destroy(); hls = null; }
       video.src = '';
       video.load();
