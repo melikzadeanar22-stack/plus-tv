@@ -48,9 +48,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-  // ==========================================
-  // WORKER LİNKİNİZ (sonu ?u= olmalıdır)
-  // ==========================================
   const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
 
   const video = document.getElementById('marsVideo');
@@ -63,6 +60,7 @@
 
   let hls = null;
   let currentGroup = 'all';
+  let blobUrl = null; // əvvəlki blob-u silmək üçün
 
   const channels = [
     { id: 1, name: 'ATV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ATV', links: ['https://example.com/atv.m3u8'], useWorker: true },
@@ -88,8 +86,24 @@
     { id: 13, name: 'НТВ', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=NTV', links: ['https://example.com/ntv.m3u8'], useWorker: true }
   ];
 
-  function proxify(url) {
-    return WORKER_URL + encodeURIComponent(url);
+  // M3U8-ni Worker-dən oxuyar və içindəki linkləri də Workerdən keçiririk
+  async function getProxiedPlaylist(rawUrl) {
+    const resp = await fetch(WORKER_URL + encodeURIComponent(rawUrl));
+    if (!resp.ok) throw new Error('M3U yüklənmədi: ' + resp.status);
+    let text = await resp.text();
+
+    // M3U8-dəki segment linklərini də Worker-ə yönləndiririk
+    text = text.replace(/^(?!#)(.+)$/gm, (match) => {
+      const u = match.trim();
+      if (!u) return match;
+      try {
+        const abs = new URL(u, rawUrl).href;
+        return WORKER_URL + encodeURIComponent(abs);
+      } catch { return match; }
+    });
+
+    const blob = new Blob([text], { type: 'application/vnd.apple.mpegurl' });
+    return URL.createObjectURL(blob);
   }
 
   function renderGroups() {
@@ -139,7 +153,7 @@
     console.error(msg);
   }
 
-  function playChannel(links, useWorker) {
+  async function playChannel(links, useWorker) {
     if (!links || links.length === 0) {
       alert('Bu kanalda link yoxdur.');
       return;
@@ -153,12 +167,25 @@
 
     let idx = 0;
 
-    function tryLink(url) {
+    async function tryLink(url) {
+      // əvvəlki hls və blob-u təmizləyirik
       if (hls) { hls.destroy(); hls = null; }
+      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
       video.src = '';
       video.load();
 
-      const finalUrl = useWorker ? proxify(url) : url;
+      let finalUrl = url;
+      if (useWorker) {
+        try {
+          finalUrl = await getProxiedPlaylist(url);
+        } catch (e) {
+          idx++;
+          if (idx < links.length) { tryLink(links[idx]); return; }
+          showError('Link yüklənə bilmədi.');
+          return;
+        }
+      }
+
       console.log('Oynatılır:', finalUrl);
 
       if (Hls.isSupported()) {
@@ -189,6 +216,7 @@
 
   backBtn.onclick = () => {
     if (hls) { hls.destroy(); hls = null; }
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
     video.src = '';
     video.load();
     playerWrap.style.display = 'none';
