@@ -1,60 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MARS TV</title>
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; background: #111; color: #fff; }
-  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-  header { text-align: center; padding: 20px; border-bottom: 2px solid #00d4ff; margin-bottom: 20px; }
-  header h1 { color: #00d4ff; margin: 0; }
-  .loading { text-align: center; padding: 40px; font-size: 18px; color: #00d4ff; display: none; }
-  .error { text-align: center; padding: 20px; color: #ff4444; background: #2a0000; border-radius: 8px; margin-bottom: 20px; display: none; }
-  .groups { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; }
-  .group-btn { background: #222; border: 1px solid #444; color: #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; }
-  .group-btn.active { background: #00d4ff; color: #000; font-weight: bold; }
-  .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
-  .channel-card { background: #222; border: 1px solid #444; border-radius: 10px; overflow: hidden; cursor: pointer; transition: 0.2s; }
-  .channel-card:hover { border-color: #00d4ff; transform: translateY(-3px); }
-  .channel-card img { width: 100%; height: 140px; object-fit: cover; background: #000; display: block; }
-  .channel-card h3 { padding: 10px; font-size: 15px; margin: 0; text-align: center; }
-  .player-wrap { background: #000; border-radius: 10px; overflow: hidden; margin-top: 30px; display: none; }
-  .player-wrap video { width: 100%; height: auto; display: block; background: #000; }
-  .back-btn { background: #00d4ff; color: #000; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; margin: 20px 0; display: inline-block; }
-  .back-btn:hover { background: #00b8e6; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  border-bottom: 2px solid #00d4ff;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: #00d4ff;
+  margin-bottom: 8px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #00d4ff;
+  display: none;
+}
+
+.error {
+  text-align: center;
+  padding: 20px;
+  color: #ff4444;
+  background: #2a0000;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: none;
+  overflow-wrap: anywhere;
+}
+
+.groups {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.group-btn {
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.group-btn.active {
+  background: #00d4ff;
+  color: #000;
+  font-weight: bold;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.channel-card {
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.channel-card:hover {
+  border-color: #00d4ff;
+  transform: translateY(-3px);
+}
+
+.channel-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.channel-card h3 {
+  padding: 10px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.player-wrap {
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 30px;
+  display: none;
+}
+
+.player-wrap video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+
+.back-btn {
+  background: #00d4ff;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  margin: 20px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
   <header>
     <h1>📺 MARS TV</h1>
-    <p>Azərbaycan • Türkiyə • Rusya kanalları</p>
+    <p>Azərbaycan • Türkiyə • Rusiya kanalları</p>
   </header>
 
-  <div id="loading" class="loading">Kanallar yüklənir...</div>
+  <div id="loading" class="loading">
+    Kanallar yüklənir...
+  </div>
+
   <div id="error" class="error"></div>
 
   <div class="groups" id="groupButtons"></div>
-  <div id="channelsList"></div>
+
+  <div id="channelsList" class="channels-grid"></div>
 
   <div class="player-wrap" id="playerWrap">
-    <button class="back-btn" id="backBtn">← Kanallara qayıt</button>
+    <button class="back-btn" id="backBtn">
+      ← Kanallara qayıt
+    </button>
+
     <video id="marsVideo" controls autoplay playsinline></video>
   </div>
+
 </div>
 
+<!-- HLS kitabxanasi -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<!-- DASH kitabxanasi -->
 <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+
 <script>
- 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
-<script>
-const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
-const PLAYLIST_URL = 'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
+
+// ======================================
+// MARS TV SERVER VE PLAYLIST
+// ======================================
+
+const WORKER_URL =
+'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
+
+const PLAYLIST_URL =
+'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
 
 const video = document.getElementById('marsVideo');
 const channelsList = document.getElementById('channelsList');
@@ -69,9 +202,17 @@ let dashPlayer = null;
 let allChannels = [];
 let currentGroup = 'all';
 
+// ======================================
+// WORKER LINKI
+// ======================================
+
 function getProxiedPlaylist(url) {
   return WORKER_URL + encodeURIComponent(url);
 }
+
+// ======================================
+// M3U PLAYLIST OXUMA
+// ======================================
 
 function parseM3u(text) {
   const lines = text.split(/\r?\n/);
@@ -82,57 +223,91 @@ function parseM3u(text) {
     const line = rawLine.trim();
 
     if (line.startsWith('#EXTINF:')) {
+
       const comma = line.lastIndexOf(',');
-      const name = comma >= 0 ? line.slice(comma + 1).trim() : 'Adsız kanal';
-      const groupMatch = line.match(/group-title="([^"]*)"/);
-      const logoMatch = line.match(/tvg-logo="([^"]*)"/);
+      const name = comma >= 0
+        ? line.slice(comma + 1).trim()
+        : 'Adsız kanal';
+
+      const groupMatch =
+        line.match(/group-title="([^"]*)"/);
+
+      const logoMatch =
+        line.match(/tvg-logo="([^"]*)"/);
 
       current = {
-        name,
+        name: name,
         group: groupMatch ? groupMatch[1] : 'Digər',
         logo: logoMatch ? logoMatch[1] : '',
         links: []
       };
+
     } else if (line && !line.startsWith('#') && current) {
+
       current.links.push(line);
       channels.push(current);
       current = null;
+
     }
   }
 
   return channels;
 }
 
+// ======================================
+// QRUPLARI GOSTER
+// ======================================
+
 function renderGroups() {
-  const groups = [...new Set(allChannels.map(c => c.group))];
+
+  const groups = [
+    ...new Set(allChannels.map(c => c.group))
+  ];
+
   groupButtons.innerHTML = '';
 
   const allBtn = document.createElement('button');
-  allBtn.className = 'group-btn' + (currentGroup === 'all' ? ' active' : '');
+
+  allBtn.className =
+    'group-btn' + (currentGroup === 'all' ? ' active' : '');
+
   allBtn.textContent = 'Bütün';
+
   allBtn.onclick = () => {
     currentGroup = 'all';
     renderGroups();
     renderChannels();
   };
+
   groupButtons.appendChild(allBtn);
 
   groups.forEach(group => {
+
     const btn = document.createElement('button');
-    btn.className = 'group-btn' + (currentGroup === group ? ' active' : '');
+
+    btn.className =
+      'group-btn' + (currentGroup === group ? ' active' : '');
+
     btn.textContent = group;
+
     btn.onclick = () => {
       currentGroup = group;
       renderGroups();
       renderChannels();
     };
+
     groupButtons.appendChild(btn);
+
   });
 }
 
+// ======================================
+// KANALLARI GOSTER
+// ======================================
+
 function renderChannels() {
+
   channelsList.innerHTML = '';
-  channelsList.className = 'channels-grid';
 
   const filtered = currentGroup === 'all'
     ? allChannels
@@ -145,15 +320,22 @@ function renderChannels() {
   }
 
   filtered.forEach(ch => {
+
     const card = document.createElement('div');
     card.className = 'channel-card';
+
     card.onclick = () => playChannel(ch.links);
 
     const img = document.createElement('img');
-    img.src = ch.logo || 'https://via.placeholder.com/200x140?text=MARS+TV';
+
+    img.src = ch.logo ||
+      'https://via.placeholder.com/200x140?text=MARS+TV';
+
     img.alt = ch.name;
+
     img.onerror = () => {
-      img.src = 'https://via.placeholder.com/200x140?text=Logo+Yox';
+      img.src =
+        'https://via.placeholder.com/200x140?text=Logo+Yox';
     };
 
     const title = document.createElement('h3');
@@ -161,43 +343,31 @@ function renderChannels() {
 
     card.appendChild(img);
     card.appendChild(title);
+
     channelsList.appendChild(card);
+
   });
+
 }
 
+// ======================================
+// XETA MESAJI
+// ======================================
+
 function showError(message) {
+
   errorDiv.textContent = message;
   errorDiv.style.display = 'block';
+
   console.error(message);
 }
 
-async function loadPlaylist() {
-  loading.style.display = 'block';
-  errorDiv.style.display = 'none';
-
-  try {
-    const response = await fetch(PLAYLIST_URL);
-    if (!response.ok) {
-      throw new Error('Playlist tapılmadı: ' + response.status);
-    }
-
-    const text = await response.text();
-    allChannels = parseM3u(text);
-
-    if (!allChannels.length) {
-      throw new Error('Playlistdə kanal tapılmadı.');
-    }
-
-    renderGroups();
-    renderChannels();
-  } catch (error) {
-    showError(error.message);
-  } finally {
-    loading.style.display = 'none';
-  }
-}
+// ======================================
+// PLAYERI DAYANDIR
+// ======================================
 
 function stopPlayer() {
+
   if (hls) {
     hls.destroy();
     hls = null;
@@ -211,61 +381,104 @@ function stopPlayer() {
   video.pause();
   video.removeAttribute('src');
   video.load();
+
 }
 
+// ======================================
+// HLS / DASH / MP4 OYNATMA
+// ======================================
+
 async function tryLink(url) {
+
   stopPlayer();
+
   errorDiv.style.display = 'none';
 
   try {
+
     const path = new URL(url).pathname.toLowerCase();
+
     const finalUrl = getProxiedPlaylist(url);
 
-    // HLS — işləyən kanalların yayım üsulu saxlanılır
+    // HLS M3U8
+
     if (path.endsWith('.m3u8') || path.endsWith('.m3u')) {
+
       if (Hls.isSupported()) {
+
         hls = new Hls();
-        hls.loadSource(finalUrl);
-        hls.attachMedia(video);
 
         hls.on(Hls.Events.ERROR, (event, data) => {
           if (data.fatal) {
             showError('HLS yayımında xəta: ' + data.type);
           }
         });
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+
+        hls.loadSource(finalUrl);
+        hls.attachMedia(video);
+
+      } else if (
+        video.canPlayType('application/vnd.apple.mpegurl')
+      ) {
+
         video.src = finalUrl;
         await video.play();
+
       } else {
+
         throw new Error('HLS dəstəklənmir.');
+
       }
+
     }
 
-    // DASH
+    // DASH MPD
+
     else if (path.endsWith('.mpd')) {
+
       dashPlayer = dashjs.MediaPlayer().create();
+
       dashPlayer.initialize(video, finalUrl, true);
+
     }
 
     // MP4
+
     else if (path.endsWith('.mp4')) {
+
       video.src = finalUrl;
       await video.play();
+
     }
 
     else {
-      throw new Error('Format tanınmadı: M3U8, MPD və ya MP4 olmalıdır.');
+
+      throw new Error(
+        'Format tanınmadı. M3U8, MPD və ya MP4 lazımdır.'
+      );
+
     }
 
     playerWrap.style.display = 'block';
     channelsList.style.display = 'none';
     groupButtons.style.display = 'none';
+
   } catch (error) {
+
     showError('Yayım açıla bilmədi: ' + error.message);
+
+    throw error;
+
   }
+
 }
 
+// ======================================
+// KANAL SECIMI
+// ======================================
+
 async function playChannel(links) {
+
   if (!links || !links.length) {
     showError('Bu kanalda yayım linki yoxdur.');
     return;
@@ -277,235 +490,88 @@ async function playChannel(links) {
   errorDiv.style.display = 'none';
 
   for (const url of links) {
-    await tryLink(url);
-    if (!errorDiv.textContent) return;
+
+    try {
+
+      await tryLink(url);
+      return;
+
+    } catch (error) {
+
+      console.log('Digər link yoxlanılır:', url);
+
+    }
+
   }
+
+  showError('Bu kanalın heç bir yayım linki açılmadı.');
+
 }
 
+// ======================================
+// GERİ QAYIT
+// ======================================
+
 backBtn.onclick = () => {
+
   stopPlayer();
+
   playerWrap.style.display = 'none';
   channelsList.style.display = 'grid';
   groupButtons.style.display = 'flex';
+
   errorDiv.style.display = 'none';
+
 };
 
-loadPlaylist();
-</script>
-</body>
-</html>
+// ======================================
+// PLAYLIST YUKLE
+// ======================================
 
-  // ==========================================
-  // WORKER LİNKİNİZ (mütləq sonu ?u= olmalıdır)
-  // ==========================================
-  const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
-  const PLAYLIST_URL = 'https://raw.githubusercontent.com/melikzadeanar22-stack/plus-tv/main/playlist.m3u';
+async function loadPlaylist() {
 
-  const video = document.getElementById('marsVideo');
-  const channelsList = document.getElementById('channelsList');
-  const groupButtons = document.getElementById('groupButtons');
-  const loading = document.getElementById('loading');
-  const errorDiv = document.getElementById('error');
-  const playerWrap = document.getElementById('playerWrap');
-  const backBtn = document.getElementById('backBtn');
-
-  let hls = null;
-  let allChannels = [];
-  let currentGroup = 'all';
-  let blobUrl = null;
-
-  // M3U8-ni Worker-dən oxuyar, içindəki segment linklərini də Workerdən keçiririk
-async function getProxiedPlaylist(rawUrl) {
-  return WORKER_URL + encodeURIComponent(rawUrl);
-}
-
-  // M3U faylını ayırır
-  function parseM3u(text) {
-    const lines = text.split('\n');
-    const channels = [];
-    let current = null;
-
-    for (let i = 0; i < lines.length; i++) {
-      let line = lines[i].trim();
-
-      if (line.startsWith('#EXTINF:')) {
-        const parts = line.split(',');
-        const name = parts[parts.length - 1].trim();
-        const groupMatch = line.match(/group-title="([^"]*)"/);
-        const group = groupMatch ? groupMatch[1] : 'Digər';
-        const logoMatch = line.match(/tvg-logo="([^"]*)"/);
-        const logo = logoMatch ? logoMatch[1] : '';
-
-        current = { name, group, logo, links: [] };
-      } 
-      else if (line && !line.startsWith('#') && current) {
-        current.links.push(line);
-        channels.push(current);
-        current = null;
-      }
-    }
-    return channels;
-  }
-
-  function renderGroups() {
-    const groups = [...new Set(allChannels.map(c => c.group))];
-    groupButtons.innerHTML = '';
-
-    const allBtn = document.createElement('button');
-    allBtn.className = 'group-btn' + (currentGroup === 'all' ? ' active' : '');
-    allBtn.textContent = 'Bütün';
-    allBtn.onclick = () => { currentGroup = 'all'; renderChannels(); };
-    groupButtons.appendChild(allBtn);
-
-    groups.forEach(g => {
-      const btn = document.createElement('button');
-      btn.className = 'group-btn' + (currentGroup === g ? ' active' : '');
-      btn.textContent = g;
-      btn.onclick = () => { currentGroup = g; renderChannels(); };
-      groupButtons.appendChild(btn);
-    });
-  }
-
-  function renderChannels() {
-    channelsList.innerHTML = '';
-    const filtered = currentGroup === 'all' ? allChannels : allChannels.filter(c => c.group === currentGroup);
-
-    if (filtered.length === 0) {
-      channelsList.innerHTML = '<p style="text-align:center; padding:40px; color:#888;">Bu qrupda kanal yoxdur.</p>';
-      return;
-    }
-
-    filtered.forEach(ch => {
-      const card = document.createElement('div');
-      card.className = 'channel-card';
-      card.onclick = () => playChannel(ch.links);
-
-      card.innerHTML = `
-        <img src="${ch.logo}" alt="${ch.name}" onerror="this.src='https://via.placeholder.com/200x140?text=Logo+Yox'">
-        <h3>${ch.name}</h3>
-      `;
-      channelsList.appendChild(card);
-    });
-  }
-
-  function showError(msg) {
-    errorDiv.textContent = msg;
-    errorDiv.style.display = 'block';
-    console.error(msg);
-  }
-
-  async function loadPlaylist() {
-    loading.style.display = 'block';
-    try {
-      const res = await fetch(PLAYLIST_URL);
-      if (!res.ok) throw new Error('playlist.m3u tapılmadı: ' + res.status);
-      const text = await res.text();
-      allChannels = parseM3u(text);
-      if (allChannels.length === 0) throw new Error('Heç bir kanal tapılmadı.');
-      renderGroups();
-      renderChannels();
-      loading.style.display = 'none';
-    } catch (e) {
-      loading.style.display = 'none';
-      showError(e.message);
-    }
-  }
-
-  async function playChannel(links) {
-    if (!links || links.length === 0) {
-      alert('Bu kanalda link yoxdur.');
-      return;
-    }
-
-    playerWrap.style.display = 'block';
-    channelsList.style.display = 'none';
-    groupButtons.style.display = 'none';
-    backBtn.style.display = 'inline-block';
-    errorDiv.style.display = 'none';
-
-    let idx = 0;
-
-   async function tryLink(url) {
-  if (hls) {
-    hls.destroy();
-    hls = null;
-  }
-
-  if (blobUrl) {
-    URL.revokeObjectURL(blobUrl);
-    blobUrl = null;
-  }
-
-  if (window.dashPlayer) {
-    window.dashPlayer.reset();
-    window.dashPlayer = null;
-  }
-
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
+  loading.style.display = 'block';
+  errorDiv.style.display = 'none';
 
   try {
-    const path = new URL(url).pathname.toLowerCase();
 
-    // HLS
-    if (path.endsWith('.m3u8') || path.endsWith('.m3u')) {
-      const finalUrl = await getProxiedPlaylist(url);
+    const response = await fetch(PLAYLIST_URL);
 
-      if (Hls.isSupported()) {
-        hls = new Hls();
-        hls.loadSource(finalUrl);
-        hls.attachMedia(video);
-
-        hls.on(Hls.Events.ERROR, (event, data) => {
-          if (data.fatal) {
-            showError('HLS yayımında xəta: ' + data.type);
-          }
-        });
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = finalUrl;
-        video.play().catch(() => {});
-      } else {
-        showError('HLS dəstəklənmir.');
-      }
+    if (!response.ok) {
+      throw new Error(
+        'Playlist tapılmadı: ' + response.status
+      );
     }
 
-    // DASH
-    else if (path.endsWith('.mpd')) {
-      const finalUrl = WORKER_URL + encodeURIComponent(url);
+    const text = await response.text();
 
-      window.dashPlayer = dashjs.MediaPlayer().create();
-      window.dashPlayer.initialize(video, finalUrl, true);
+    allChannels = parseM3u(text);
+
+    if (!allChannels.length) {
+      throw new Error('Playlistdə kanal tapılmadı.');
     }
 
-    // MP4
-    else if (path.endsWith('.mp4')) {
-      video.src = WORKER_URL + encodeURIComponent(url);
-      video.play().catch(() => {});
-    }
+    renderGroups();
+    renderChannels();
 
-    else {
-      showError('Bu yayım formatı tanınmadı.');
-    }
+  } catch (error) {
 
-  } catch (e) {
-    console.error(e);
-    showError('Yayım açıla bilmədi: ' + e.message);
+    showError(error.message);
+
+  } finally {
+
+    loading.style.display = 'none';
+
   }
-}
-  backBtn.onclick = () => {
-    if (hls) { hls.destroy(); hls = null; }
-    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-    video.src = '';
-    video.load();
-    playerWrap.style.display = 'none';
-    channelsList.style.display = 'grid';
-    groupButtons.style.display = 'flex';
-    backBtn.style.display = 'none';
-    errorDiv.style.display = 'none';
-  };
 
-  loadPlaylist();
+}
+
+// ======================================
+// BASLA
+// ======================================
+
+loadPlaylist();
+
 </script>
 
 </body>
