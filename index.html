@@ -47,6 +47,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
 <script>
   // ==========================================
   // WORKER LİNKİNİZ (mütləq sonu ?u= olmalıdır)
@@ -178,50 +179,74 @@ async function getProxiedPlaylist(rawUrl) {
 
     let idx = 0;
 
-    async function tryLink(url) {
-      if (hls) { hls.destroy(); hls = null; }
-      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-      video.src = '';
-      video.load();
+   async function tryLink(url) {
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
 
-      let finalUrl = url;
-      try {
-        finalUrl = await getProxiedPlaylist(url);
-      } catch (e) {
-        idx++;
-        if (idx < links.length) { tryLink(links[idx]); return; }
-        showError('Link yüklənə bilmədi.');
-        return;
-      }
+  if (blobUrl) {
+    URL.revokeObjectURL(blobUrl);
+    blobUrl = null;
+  }
 
-      console.log('Oynatılır:', finalUrl);
+  if (window.dashPlayer) {
+    window.dashPlayer.reset();
+    window.dashPlayer = null;
+  }
+
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+
+  try {
+    const path = new URL(url).pathname.toLowerCase();
+
+    // HLS
+    if (path.endsWith('.m3u8') || path.endsWith('.m3u')) {
+      const finalUrl = await getProxiedPlaylist(url);
 
       if (Hls.isSupported()) {
-        hls = new Hls({ enableWorker: true });
+        hls = new Hls();
         hls.loadSource(finalUrl);
         hls.attachMedia(video);
 
-        hls.on(Hls.Events.ERROR, function (event, data) {
+        hls.on(Hls.Events.ERROR, (event, data) => {
           if (data.fatal) {
-            idx++;
-            if (idx < links.length) {
-              tryLink(links[idx]);
-            } else {
-              showError('Bu kanalda heç bir link işləmir.');
-            }
+            showError('HLS yayımında xəta: ' + data.type);
           }
         });
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = finalUrl;
         video.play().catch(() => {});
       } else {
-        showError('Brauzer HLS dəstəkləməyir.');
+        showError('HLS dəstəklənmir.');
       }
     }
 
-    tryLink(links[0]);
-  }
+    // DASH
+    else if (path.endsWith('.mpd')) {
+      const finalUrl = WORKER_URL + encodeURIComponent(url);
 
+      window.dashPlayer = dashjs.MediaPlayer().create();
+      window.dashPlayer.initialize(video, finalUrl, true);
+    }
+
+    // MP4
+    else if (path.endsWith('.mp4')) {
+      video.src = WORKER_URL + encodeURIComponent(url);
+      video.play().catch(() => {});
+    }
+
+    else {
+      showError('Bu yayım formatı tanınmadı.');
+    }
+
+  } catch (e) {
+    console.error(e);
+    showError('Yayım açıla bilmədi: ' + e.message);
+  }
+}
   backBtn.onclick = () => {
     if (hls) { hls.destroy(); hls = null; }
     if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
