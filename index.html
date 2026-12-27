@@ -47,7 +47,8 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
   // ==========================================
-  // BURADA OZUNIZIN WORKER LİNKINIZI YAZIN
+  // OZUNIZIN WORKER LİNKINIZI BURADA YAZIN
+  // Sonu ?u= ile bitmelidir!
   // ==========================================
   const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
 
@@ -63,7 +64,6 @@
   let hls = null;
   let allChannels = [];
 
-  // M3U8 linkini Workerdən sonra çağırır (CORS problemi olmaz)
   function proxify(u) {
     return WORKER_URL + encodeURIComponent(u);
   }
@@ -104,13 +104,15 @@
       groups[ch.group].push(ch);
     });
 
-    // Ülkələrin sırası
-    const order = ['Azərbaycan', 'Türkiyə', 'Rusiya', 'Digər'];
-    const sortedGroups = {};
-    order.forEach(g => { if (groups[g]) sortedGroups[g] = groups[g]; });
-    Object.keys(groups).forEach(g => { if (!sortedGroups[g]) sortedGroups[g] = groups[g]; });
+    const groupNames = Object.keys(groups).sort((a, b) => {
+      if (a === 'Digər') return 1;
+      if (b === 'Digər') return -1;
+      return a.localeCompare(b);
+    });
 
-    for (const [group, items] of Object.entries(sortedGroups)) {
+    for (const group of groupNames) {
+      const items = groups[group];
+
       const groupEl = document.createElement('div');
       groupEl.className = 'group-title';
       groupEl.textContent = group;
@@ -142,7 +144,6 @@
   async function loadPlaylist() {
     loading.style.display = 'block';
     try {
-      // M3U playlistini də Workerdən oxuyuruq (agar GitHub CORS versə)
       const m3uUrl = WORKER_URL + encodeURIComponent(RAW_M3U_URL);
       const res = await fetch(m3uUrl);
       if (!res.ok) throw new Error('M3U faylı tapılmadı: ' + res.status);
@@ -184,7 +185,7 @@
           if (data.fatal) {
             currentIdx++;
             if (currentIdx < links.length) {
-              tryLink(links[currentIdx]); // ikinci linkə çalış
+              tryLink(links[currentIdx]);
             } else {
               showError('Bu kanalda heç bir link işləmir.');
             }
