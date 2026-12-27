@@ -34,7 +34,7 @@
     <p>Azərbaycan • Türkiyə • Rusiya</p>
   </header>
 
-  <div id="loading" class="loading">Kanallar yüklənir...</div>
+  <div id="loading" class="loading">Yüklənir...</div>
   <div id="error" class="error"></div>
 
   <div class="groups" id="groupButtons"></div>
@@ -48,6 +48,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
+  // ==========================================
+  // SİZİN WORKER LİNKİNİZ (sonu ?u= olmalıdır)
+  // ==========================================
+  const WORKER_URL = 'https://old-morning-010b.melikzade-anar22-aa4.workers.dev/?u=';
+
   const video = document.getElementById('marsVideo');
   const channelsList = document.getElementById('channelsList');
   const groupButtons = document.getElementById('groupButtons');
@@ -57,33 +62,48 @@
   const backBtn = document.getElementById('backBtn');
 
   let hls = null;
-  let allChannels = [];
   let currentGroup = 'all';
 
-  // Eyni repository-dəki channels.json-dan oxuyuruq (CORS yoxdur)
-  async function loadChannels() {
-    loading.style.display = 'block';
-    try {
-      const res = await fetch('channels.json');
-      if (!res.ok) throw new Error('channels.json tapılmadı: ' + res.status);
-      allChannels = await res.json();
-      renderGroups();
-      renderChannels();
-      loading.style.display = 'none';
-    } catch (e) {
-      loading.style.display = 'none';
-      showError(e.message);
-    }
-  }
+  const channels = [
+    { id: 1, name: 'ATV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ATV', links: ['https://example.com/atv.m3u8'] },
+    { id: 2, name: 'İTV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=ITV', links: ['https://example.com/itv.m3u8'] },
+    { id: 3, name: 'CBC Sport', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=CBC+Sport', links: ['https://example.com/cbcsport.m3u8'] },
+    { id: 4, name: 'Space TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Space+TV', links: ['https://example.com/spacetv.m3u8'] },
+    { id: 5, name: 'Xəzər TV', group: 'Azərbaycan', logo: 'https://via.placeholder.com/200x140?text=Xəzər+TV', links: ['https://example.com/xazar.m3u8'] },
 
-  function showError(msg) {
-    errorDiv.textContent = msg;
-    errorDiv.style.display = 'block';
-    console.error(msg);
+    { id: 6, name: 'TRT 1', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=TRT+1', links: ['https://example.com/trt1.m3u8'] },
+    { id: 7, name: 'STAR TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=STAR+TV', links: ['https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=91cgpdyimg2x&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3'] },
+    { id: 8, name: 'Kanal D', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Kanal+D', links: ['https://example.com/kanald.m3u8'] },
+    { id: 9, name: 'Show TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=Show+TV', links: ['https://example.com/showtv.m3u8'] },
+    { id: 10, name: 'NOW TV', group: 'Türkiyə', logo: 'https://via.placeholder.com/200x140?text=NOW+TV', links: ['https://example.com/nowtv.m3u8'] },
+
+    { id: 11, name: 'Первый канал', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=Perviy', links: ['https://example.com/channel1.m3u8'] },
+    { id: 12, name: 'Россия 24', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=Rossiya+24', links: ['https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8'] },
+    { id: 13, name: 'НТВ', group: 'Rusiya', logo: 'https://via.placeholder.com/200x140?text=NTV', links: ['https://example.com/ntv.m3u8'] }
+  ];
+
+  // M3U8 linkini Workerdən sonra yükləyir və içindəki segment linklərini də Workerdən keçiririk
+  async function getPlayableUrl(rawUrl) {
+    const playlistRes = await fetch(WORKER_URL + encodeURIComponent(rawUrl));
+    if (!playlistRes.ok) throw new Error('M3U yüklənmədi: ' + playlistRes.status);
+    let text = await playlistRes.text();
+
+    // İçündeki segment linklərini də Worker-ə yönləndiririk (CORSə düşməmək üçün)
+    text = text.replace(/^(?!#)(.+)$/gm, (match) => {
+      const u = match.trim();
+      if (!u) return match;
+      try {
+        const abs = new URL(u, rawUrl).href;
+        return WORKER_URL + encodeURIComponent(abs);
+      } catch { return match; }
+    });
+
+    const blob = new Blob([text], { type: 'application/vnd.apple.mpegurl' });
+    return URL.createObjectURL(blob);
   }
 
   function renderGroups() {
-    const groups = [...new Set(allChannels.map(c => c.group))];
+    const groups = [...new Set(channels.map(c => c.group))];
     groupButtons.innerHTML = '';
 
     const allBtn = document.createElement('button');
@@ -103,7 +123,7 @@
 
   function renderChannels() {
     channelsList.innerHTML = '';
-    const filtered = currentGroup === 'all' ? allChannels : allChannels.filter(c => c.group === currentGroup);
+    const filtered = currentGroup === 'all' ? channels : channels.filter(c => c.group === currentGroup);
 
     if (filtered.length === 0) {
       channelsList.innerHTML = '<p style="text-align:center; padding:40px; color:#888;">Bu qrupda kanal yoxdur.</p>';
@@ -123,7 +143,13 @@
     });
   }
 
-  function playChannel(links) {
+  function showError(msg) {
+    errorDiv.textContent = msg;
+    errorDiv.style.display = 'block';
+    console.error(msg);
+  }
+
+  async function playChannel(links) {
     if (!links || links.length === 0) {
       alert('Bu kanalda link yoxdur.');
       return;
@@ -137,31 +163,42 @@
 
     let idx = 0;
 
-    function tryLink(url) {
+    async function tryLink(url) {
       if (hls) { hls.destroy(); hls = null; }
       video.src = '';
       video.load();
 
-      if (Hls.isSupported()) {
-        hls = new Hls({ enableWorker: true });
-        hls.loadSource(url);
-        hls.attachMedia(video);
+      try {
+        const playable = await getPlayableUrl(url);
 
-        hls.on(Hls.Events.ERROR, function (event, data) {
-          if (data.fatal) {
-            idx++;
-            if (idx < links.length) {
-              tryLink(links[idx]); // ikinci linkə çalış
-            } else {
-              showError('Bu kanalda heç bir link işləmir.');
+        if (Hls.isSupported()) {
+          hls = new Hls({ enableWorker: true });
+          hls.loadSource(playable);
+          hls.attachMedia(video);
+
+          hls.on(Hls.Events.ERROR, function (event, data) {
+            if (data.fatal) {
+              idx++;
+              if (idx < links.length) {
+                tryLink(links[idx]);
+              } else {
+                showError('Bu kanalda heç bir link işləmir.');
+              }
             }
-          }
-        });
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = url;
-        video.play().catch(() => {});
-      } else {
-        showError('Brauzer HLS dəstəkləməyir.');
+          });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = playable;
+          video.play().catch(() => {});
+        } else {
+          showError('Brauzer HLS dəstəkləməyir.');
+        }
+      } catch (e) {
+        idx++;
+        if (idx < links.length) {
+          tryLink(links[idx]);
+        } else {
+          showError('Link yüklənə bilmədi.');
+        }
       }
     }
 
@@ -179,7 +216,8 @@
     errorDiv.style.display = 'none';
   };
 
-  loadChannels();
+  renderGroups();
+  renderChannels();
 </script>
 
 </body>
