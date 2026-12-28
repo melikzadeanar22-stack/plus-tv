@@ -820,3 +820,235 @@ https://tv.gunaz.tv/hls/live.m3u8
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 tvg-id="WestAzerbaijanTV.ir" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/thumb/2/21/Urmia_TV.svg/960px-Urmia_TV.svg.png" group-title="AZƏRBAYCAN🖥",West Azerbaijan TV
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
+#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 1 TR
+https://ds.d93277a9ds0ek90.help//beyins1/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 2 TR
+https://ds.d93277a9ds0ek90.help//b2/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 3 TR
+https://ds.d93277a9ds0ek90.help//b3/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 4 TR
+https://ds.d93277a9ds0ek90.help//b4/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 5 TR
+https://ds.d93277a9ds0ek90.help//b5/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="iptvxone:atv-hd-tr" tvg-name="ATV HD TR" tvg-logo="https://iptvx.one/picons/atv-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",ATV HD TR
+https://cyriustv.cc/live/atv_hd_tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:kanal-d-hd" tvg-name="Kanal D" tvg-logo="https://iptvx.one/picons/kanal-d-hd.png" group-title="TR🇹🇷D-SMART VİP",Kanal D
+https://cyriustv.cc/live/kanald-sd-001/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:kanal-d-hd" tvg-name="Kanal D HD" tvg-logo="https://iptvx.one/picons/kanal-d-hd.png" group-title="TR🇹🇷D-SMART VİP",Kanal D HD
+https://cyriustv.cc/live/kanal-d-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="kontakt:1727" tvg-name="Euro D" group-title="TR🇹🇷D-SMART VİP",Euro D
+https://cyriustv.cc/live/kanal-d-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:star-tv-hd-tr" tvg-name="Star TV HD" tvg-logo="https://iptvx.one/picons/star-tv-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",Star TV HD
+https://cyriustv.cc/live/startvtr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:StarTV.tr" tvg-name="Eurostar TR" tvg-logo="https://iptv-epg.org/images/geyq1jI7yXrmUJ9AlOPsDFHs6TOgfD6FsiQ3gkt4uWXBji9wX-5lebxP_32CmfGxMgOz9X-o1OtfSR1LKiS0dK-ZExXXCyrrx4YS2JtPXA" group-title="TR🇹🇷D-SMART VİP",Eurostar TR
+https://cyriustv.cc/live/eurostar-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:ShowTV.tr" tvg-name="Show TV" tvg-logo="https://iptv-epg.org/images/E3jm8CnPTN0oEXE8w-M7KdTS74P7HBUeNgF9qg9onaR0w8NIUSUUQUQpva9rgnFJ6vw7u1BXYCELwG1mRVByiuBQRgJT6FECgTFDvrwZHw" group-title="TR🇹🇷D-SMART VİP",Show TV
+https://cyriustv.cc/live/showtv-sd-001/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:show-hd-tr" tvg-name="Show HD" tvg-logo="https://iptvx.one/picons/show-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",Show HD
+https://cyriustv.cc/live/show-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="DE:Show.Turk.de" tvg-name="Show Türk" group-title="TR🇹🇷D-SMART VİP",Show Türk
+https://cyriustv.cc/live/showturk/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:show-hd-tr" tvg-name="Show Max" tvg-logo="https://iptvx.one/picons/show-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",Show Max
+https://cyriustv.cc/live/showmax-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:kanal-7-hd-tr" tvg-name="Kanal 7 TR" tvg-logo="https://iptvx.one/picons/kanal-7-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",Kanal 7 TR
+https://cyriustv.cc/live/kanal7-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:kanal-7-hd-tr" tvg-name="Kanal 7 HD TR" tvg-logo="https://iptvx.one/picons/kanal-7-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",Kanal 7 HD TR
+https://cyriustv.cc/live/kanal-7-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:beyaz-tv-tr" tvg-name="Beyaz HD" tvg-logo="https://iptvx.one/picons/beyaz-tv-tr.png" group-title="TR🇹🇷D-SMART VİP",Beyaz HD
+https://cyriustv.cc/live/beyaz-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRT1.tr" tvg-name="TRT1" tvg-logo="https://iptv-epg.org/images/x9rE3sDmN5tjnxniK8_jqz7ZMz926dDn3qqFka9x-YQC88MCKmdfdfT2TmZYOdUt7OLq-FG2ZVDjvDVHlPor2w7ED1xky6q9jy5Ecn0" group-title="TR🇹🇷D-SMART VİP",TRT1
+https://cyriustv.cc/live/trt-1/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:fox-hd-tr" tvg-name="NOW HD TR HVEC" tvg-logo="https://iptvx.one/picons/fox-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",NOW HD TR HVEC
+https://cyriustv.cc/live/fox-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TV8.tr" tvg-name="TV8 TR" tvg-logo="https://iptv-epg.org/images/aTRdHuF-AZPjMvZJY89-Yjo79I4f9fXkVgbPdLHrqP2xv5UOZbShcGrTexSIfS7niW3ox6QOJiFRqxgTpbtZCS2Exu1VsLh5fGIIZQ" group-title="TR🇹🇷D-SMART VİP",TV8 TR
+https://cyriustv.cc/live/tv8-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TV8,5.tr" tvg-name="TV8.5 TR" tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="TR🇹🇷D-SMART VİP",TV8.5 TR
+https://cyriustv.cc/live/tv85tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:A2.tr" tvg-name="A2 HD TR" tvg-logo="https://iptv-epg.org/images/iPgl3Z0F9A6muaOAXp_I2AjucRUuIj-JdhR5Yv5UuYcdVo2_WxRA3hw8sCF_6vQKxmr3YqnXJQz201_cP0kJcGLj-NFf8fcMnFhx" group-title="TR🇹🇷D-SMART VİP",A2 HD TR
+https://cyriustv.cc/live/a2tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:Teve2.tr" tvg-name="TV2 HD TR" tvg-logo="https://iptv-epg.org/images/8rsGedlI_Kv8hmk12sDH0ZA98tic6Jb9Ph-MJJEtG15ZjBUlhQrsf9_ILCDtvP57VPbQwqy6a74n-7hbpyd3eGdJtPx-EZ0BufG7vyoZ" group-title="TR🇹🇷D-SMART VİP",TV2 HD TR
+https://cyriustv.cc/live/teve2/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:ATV.tr" tvg-name="ATV AVRUPA HD" tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="TR🇹🇷D-SMART VİP",ATV AVRUPA HD
+https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:ASpor.tr" tvg-name="ASpor HD" tvg-logo="https://iptv-epg.org/images/MPW6WzSD9o4w15mFtpd-PHBnB_-5O3992Cdch_j3_eK4oIuBUuhTBIQeViZoXe0WAqRZ9p6sTPfOoFghFH-uRqEUTDdsSLYR2SUp2Qf0" group-title="TR🇹🇷D-SMART VİP",ASpor HD
+https://cyriustv.cc/live/now-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:360.tr" tvg-name="360 HD [TR]" tvg-logo="https://iptv-epg.org/images/giARPLzNK-vKrF-TzHXrmrUjwqZeOP13_bDUeSWbm70ENc2YNJgggXVtkoiGBpLKN8AeM14lyTJ3QwHv-x6fWS6lYc8VtdWxSXF_HQ" group-title="TR🇹🇷D-SMART VİP",360 HD [TR]
+https://cyriustv.cc/live/360_HD_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1352" tvg-name="beIN MOVIES ACTION  HD" group-title="TR🇹🇷D-SMART VİP",beIN MOVIES ACTION  HD
+https://cyriustv.cc/live/beinmoviesactiontr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1361" tvg-name="beIN MOVIES ACTION 2 HD TR" group-title="TR🇹🇷D-SMART VİP",beIN MOVIES ACTION 2 HD TR
+https://cyriustv.cc/live/beinmoviesaction2hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="beIN MOVIES Comedy HD TR" group-title="TR🇹🇷D-SMART VİP",beIN MOVIES Comedy HD TR
+https://cyriustv.cc/live/1358/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1365" tvg-name="beIN MOVIES PREMIERE HD" group-title="TR🇹🇷D-SMART VİP",beIN MOVIES PREMIERE HD
+https://cyriustv.cc/live/1361/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1367" tvg-name="beIN MOVIES TURK HD" group-title="TR🇹🇷D-SMART VİP",beIN MOVIES TURK HD
+https://cyriustv.cc/live/1363/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:bein-series-1-tr" tvg-name="beIN SERIES 1 TR" tvg-logo="https://iptvx.one/picons/bein-series-1-tr.png" group-title="TR🇹🇷D-SMART VİP",beIN SERIES 1 TR
+https://cyriustv.cc/live/1348/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:bein-sports-1-tr" tvg-name="beIN Sports 1 HD TR" tvg-logo="https://iptvx.one/picons/bein-sports-1-tr.png" group-title="TR🇹🇷D-SMART VİP",beIN Sports 1 HD TR
+https://cyriustv.cc/live/bein-1-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:bein-sports-2-tr" tvg-name="beIN Sports 2 HD TR" tvg-logo="https://iptvx.one/picons/bein-sports-2-tr.png" group-title="TR🇹🇷D-SMART VİP",beIN Sports 2 HD TR
+https://cyriustv.cc/live/beinsports-2TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:beINSPORTS3.tr" tvg-name="beIN Sports 3 HD TR" tvg-logo="https://iptv-epg.org/images/DddA-awqo8uMSYPjm06J4vCaKfzjWoB3THdGXejLjNIsPnJqwdNnLENLg5eG2Qp2M9SNLhswN_eGqX9Ll6kYo0Qu6kxZ3VqgiggjHdG_L2WfCY86" group-title="TR🇹🇷D-SMART VİP",beIN Sports 3 HD TR
+https://cyriustv.cc/live/bein-3-hd-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:bein-sports-4-tr" tvg-name="beIN Sports 4 HD TR" tvg-logo="https://iptvx.one/picons/bein-sports-4-tr.png" group-title="TR🇹🇷D-SMART VİP",beIN Sports 4 HD TR
+https://cyriustv.cc/live/bein4-taraftar/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1461" tvg-name="beIN Sports 5 HD TR" group-title="TR🇹🇷D-SMART VİP",beIN Sports 5 HD TR
+https://cyriustv.cc/live/bein-5/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:beINSPORTSMAX 1.tr" tvg-name="beIN Spotrs MAX 1 HD TR" tvg-logo="https://iptv-epg.org/images/2JF8Pmf-4a-duVkmR8y9jo-VnN78u8z9teE_4JOTJVm3RNa14g_83Z7iS9h0U3v6TnGaFgjPqy6loZOSBmIyHil2YnzKz7ndy5ey2wy_ccfu_OQLBImF2Q" group-title="TR🇹🇷D-SMART VİP",beIN Spotrs MAX 1 HD TR
+https://cyriustv.cc/live/livetvaz/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="B! Kanal TR" group-title="TR🇹🇷D-SMART VİP",B! Kanal TR
+https://cyriustv.cc/live/bikanal/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:cnn-turk" tvg-name="CNN Turk" tvg-logo="https://iptvx.one/picons/cnn-turk.png" group-title="TR🇹🇷D-SMART VİP",CNN Turk
+https://cyriustv.cc/live/cnntr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:DiscoveryChannel.tr" tvg-name="[TR] Discovery Channel HD" tvg-logo="https://iptv-epg.org/images/ooGbVlY07CX1MiL28zWjUOAYfUCWo3rwpxE7BAFFEkB5k9JsrBoJCeQh3WTqsdqTDxRDPJRCg7YBnkuaH0T8Eu8qd6Z8nTOaWd4lPP007DgzsQxBK1_ywvw" group-title="TR🇹🇷D-SMART VİP",[TR] Discovery Channel HD
+https://cyriustv.cc/live/discoveryhdtr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1377" tvg-name="Dizi Smart Max HD" group-title="TR🇹🇷D-SMART VİP",Dizi Smart Max HD
+https://cyriustv.cc/live/50716378cfd818ebae0ffb81d9a533f01fc546ae/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:DiziSmartPremium.tr" tvg-name="Dizi Smart Premium HD TR" tvg-logo="https://iptv-epg.org/images/vOGITp5xoV3F584B9m8xBfb9xGwOG4NAU9hthNDmVBO-uIMZR5UA-wc9QSuj3JLGhV-bDxQlb2MGDxlHDeC58E4q7muYyDEKRuITdKYvB4vpTKBt8V6vERQ" group-title="TR🇹🇷D-SMART VİP",Dizi Smart Premium HD TR
+https://cyriustv.cc/live/dizismartpremium/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:dmax-tr" tvg-name="DMAX HD TR" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="TR🇹🇷D-SMART VİP",DMAX HD TR
+https://cyriustv.cc/live/dmax-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:dream-turk-tr" tvg-name="Dream Turk HD" tvg-logo="https://iptvx.one/picons/dream-turk-tr.png" group-title="TR🇹🇷D-SMART VİP",Dream Turk HD
+https://cyriustv.cc/live/dreamturkhd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:Eurosport1.tr" tvg-name="Eurosport 1 HD TR" tvg-logo="https://iptv-epg.org/images/_GN5z1bjp4H1a2-IyVZyNVjDu5Zi5f7FlGVLw3KgpMfW2lwJJoogjKIfqJ3iArOt_YskNAPu9xw-gGgIfbvA6o_Agdierlpmr1GUNzTbfKv1ELw" group-title="TR🇹🇷D-SMART VİP",Eurosport 1 HD TR
+https://cyriustv.cc/live/eurosport1hdtr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:FilmBox.tr" tvg-name="FilmBox HD TR [TR]" tvg-logo="https://iptv-epg.org/images/gGvvXheeEWBGOb7zktF_UBC8xsqJD7QdtDoDF2yVXn8KImCn0LWX1ZGpmUYjDQopNUvTDcGadtl-REtADuS-CKBWwoqgDQ_pYnoi1qxgMyc" group-title="TR🇹🇷D-SMART VİP",FilmBox HD TR [TR]
+https://cyriustv.cc/live/FilmBox_HD_TR_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Film Screen [TR]" group-title="TR🇹🇷D-SMART VİP",Film Screen [TR]
+https://cyriustv.cc/live/Film_Screen_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:HABERGLOBAL.tr" tvg-name="Haber Global HD" tvg-logo="https://iptv-epg.org/images/dYOOa8X3fp73RJkx8V4c4IdUlyPYL423iBvXKye3drfK3rR67yP4ABm48FwIV19V9eFMIICbga7fan0mGh7-iZuEI1HiPF7qNSOwxOeACb8kdVxO" group-title="TR🇹🇷D-SMART VİP",Haber Global HD
+https://cyriustv.cc/live/haberglobalhd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="kontakt:1707" tvg-name="Haber Turk HD" group-title="TR🇹🇷D-SMART VİP",Haber Turk HD
+https://cyriustv.cc/live/haberturkhd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:id-xtra-eu" tvg-name="ID Xtra HD TR" tvg-logo="https://iptvx.one/picons/idxtra.png" group-title="TR🇹🇷D-SMART VİP",ID Xtra HD TR
+https://cyriustv.cc/live/IDXTRTR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:KANAL7.tr" tvg-name="Kanal 7-Avrupa HD" tvg-logo="https://iptv-epg.org/images/dUsxlychU_l6ESwkPUALJ2MsJT9vk_toCGsd0YsEj2FwcAdvOD2zmfEs-bu0GCqR8Y4Kj9TTMRXiHAVWAjIY6dUWQQ-9rGWwznrEu-teQg" group-title="TR🇹🇷D-SMART VİP",Kanal 7-Avrupa HD
+https://cyriustv.cc/live/kanal7avrupa/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Kral POP TV" group-title="TR🇹🇷D-SMART VİP",Kral POP TV
+https://cyriustv.cc/live/kralpoptv/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:minikacocuk-tr" tvg-name="minika GO" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="TR🇹🇷D-SMART VİP",minika GO
+https://cyriustv.cc/live/minikago/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:minikacocuk-tr" tvg-name="Minika Çocuk" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="TR🇹🇷D-SMART VİP",Minika Çocuk
+https://cyriustv.cc/live/minikacocuk/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1394" tvg-name="MOVIE SMART TURK HD [TR]" group-title="TR🇹🇷D-SMART VİP",MOVIE SMART TURK HD [TR]
+https://cyriustv.cc/live/MOVIE_SMART_TURK_HD_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:NatGeoWild.tr" tvg-name="[TR] Nat Geo Wild HD" tvg-logo="https://iptv-epg.org/images/agFVk2Rb91ZKvgE3veQGq6AhuKxxvHLxMsJQEzMA88mmuvM8-fHaruAkVb7m1gMKpN2n5M6nWb5S3k6dtx62wxk-VGyKdmElBU-GpkYxc-dedvo" group-title="TR🇹🇷D-SMART VİP",[TR] Nat Geo Wild HD
+https://cyriustv.cc/live/Nat_Geo_Wild_HD_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:NationalGeographic.tr" tvg-name="[TR] National Geographic HD" tvg-logo="https://iptv-epg.org/images/CX89d1vgnoeR25bPMNLzjhWl8GUq4nwr0R-oN9AcOXRmikTLoR4j-hOqpEUxRYM3vysYncAHGWaGnsB_MIM_nC8QFX7gNQvFYN7SsaVVzEmx0yCCThy1z7Fuuw" group-title="TR🇹🇷D-SMART VİP",[TR] National Geographic HD
+https://cyriustv.cc/live/nat-geo-tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:nba-tv" tvg-name="NBA TV HD [TR]" tvg-logo="https://iptvx.one/picons/nba-tv.png" group-title="TR🇹🇷D-SMART VİP",NBA TV HD [TR]
+https://cyriustv.cc/live/NBA_TV_HD_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:nr1-tr" tvg-name="NR1 HD" tvg-logo="https://iptvx.one/picons/nr1-tr.png" group-title="TR🇹🇷D-SMART VİP",NR1 HD
+https://cyriustv.cc/live/nr1turk/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:nr1-turk-tr" tvg-name="NR1 Turk HD" tvg-logo="https://iptvx.one/picons/nr1-turk-tr.png" group-title="TR🇹🇷D-SMART VİP",NR1 Turk HD
+https://cyriustv.cc/live/nr1-turk-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:ntv-hd-tr" tvg-name="NTV TR HD" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="TR🇹🇷D-SMART VİP",NTV TR HD
+https://cyriustv.cc/live/ntvturkhd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTV1001.tr" tvg-name="Sinema 1001 HD" tvg-logo="https://iptv-epg.org/images/yU7QHUcbOsR9y28ZX7v-yg9wwvo9uO7zZvjWpHzq-Vny1Dk4BJq60jkh5JcCVa5V7pX9v1QzWxhJ2cMY4SowIXUO58zqX37PISI_TDVetaZC4xn5Cw" group-title="TR🇹🇷D-SMART VİP",Sinema 1001 HD
+https://cyriustv.cc/live/1392/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTV1002.tr" tvg-name="Sinema 1002 HD" tvg-logo="https://iptv-epg.org/images/Aqv4juxbAOLYQ0cuhhns8CaXAJ6ZoL5-n-gOmeXGan4wswre0ea-wXFnvLMBdzcW1SVOqCnO4rXPHE81ATblKTJy4_0HsX3AZUU6XkZtpnjlS_LnEg" group-title="TR🇹🇷D-SMART VİP",Sinema 1002 HD
+https://cyriustv.cc/live/1393/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAile.tr" tvg-name="Sinema AİLE HD" tvg-logo="https://iptv-epg.org/images/yZYgt9ivWx_EVZMtfcXxVql2U5n_GdEuktlRCf0XZhlI_Zb03TXPl8BEo0B9GP3lmAagXlfwVoRJ1o6shUZ6BegUjIjobJmqab1aIQnI9jjRmiIsEg" group-title="TR🇹🇷D-SMART VİP",Sinema AİLE HD
+https://cyriustv.cc/live/1395/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAile2.tr" tvg-name="Sinema AİLE 2 HD TR" tvg-logo="https://iptv-epg.org/images/K7LygCXlLT8LZm6bJaZXrVuDkpNgOd9KxkECSYiRL5F_NOD2Cg8bmXPCzQHyP4tOuDYW267l3Xuh3qce7BSKQFwSxPK8Y2F30ZZ5-2zO-5tdL4tmpvY" group-title="TR🇹🇷D-SMART VİP",Sinema AİLE 2 HD TR
+https://cyriustv.cc/live/1394/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAksiyon.tr" tvg-name="Sinema AKSİYON HD" tvg-logo="https://iptv-epg.org/images/jrAkXmLRxj3FcHTBfYwPw83ygyQ4pPEya0Jc1VgptUgO96znCxYv9zkl6PqAZ22zSjP205DD3BGG0zRUW21mlo9IIsbx6AxuIAjAI0U2KFDemP_t3zcmKA" group-title="TR🇹🇷D-SMART VİP",Sinema AKSİYON HD
+https://cyriustv.cc/live/1439/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAksiyon2.tr" tvg-name="Sinema AKSİYON 2 HD" tvg-logo="https://iptv-epg.org/images/GOza-bI3KR_4wh0AT9eFdlbf-6n-dgS7figVtM28YuO9PV0ihXz_iKMdoOJF-e4yddhTkRd9tNm-Tpr6k2grdJUg9e6pVBoxOfxGFVBOxrZhgukQ_g2cLv8" group-title="TR🇹🇷D-SMART VİP",Sinema AKSİYON 2 HD
+https://cyriustv.cc/live/1396/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAksiyon2.tr" tvg-name="Sinema Aksiyon 2 HD TR" tvg-logo="https://iptv-epg.org/images/GOza-bI3KR_4wh0AT9eFdlbf-6n-dgS7figVtM28YuO9PV0ihXz_iKMdoOJF-e4yddhTkRd9tNm-Tpr6k2grdJUg9e6pVBoxOfxGFVBOxrZhgukQ_g2cLv8" group-title="TR🇹🇷D-SMART VİP",Sinema Aksiyon 2 HD TR
+https://cyriustv.cc/live/sinemaaksiyon2/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:SinemaTVAksiyon2.tr" tvg-name="Sinema Aksiyon HD TR" tvg-logo="https://iptv-epg.org/images/GOza-bI3KR_4wh0AT9eFdlbf-6n-dgS7figVtM28YuO9PV0ihXz_iKMdoOJF-e4yddhTkRd9tNm-Tpr6k2grdJUg9e6pVBoxOfxGFVBOxrZhgukQ_g2cLv8" group-title="TR🇹🇷D-SMART VİP",Sinema Aksiyon HD TR
+https://cyriustv.cc/live/sinemaaksiyon/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1407" tvg-name="Sinema KOMEDİ HD" group-title="TR🇹🇷D-SMART VİP",Sinema KOMEDİ HD
+https://cyriustv.cc/live/1398/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1406" tvg-name="Sinema KOMEDI 2 HD" group-title="TR🇹🇷D-SMART VİP",Sinema KOMEDI 2 HD
+https://cyriustv.cc/live/1397/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1457" tvg-name="Sinema Yerli" group-title="TR🇹🇷D-SMART VİP",Sinema Yerli
+https://cyriustv.cc/live/1440/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1458" tvg-name="Sinema Yerli 2" group-title="TR🇹🇷D-SMART VİP",Sinema Yerli 2
+https://cyriustv.cc/live/1441/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Siyah Beyaz Aşk HD" group-title="TR🇹🇷D-SMART VİP",Siyah Beyaz Aşk HD
+https://cyriustv.cc/live/Siyah_beyaz_ask_dizi/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:spor-smart-tr" tvg-name="Spor Smart HD HD" tvg-logo="https://iptvx.one/picons/spor-smart-tr.png" group-title="TR🇹🇷D-SMART VİP",Spor Smart HD HD
+https://cyriustv.cc/live/SPORSMART_HD_TR/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:s-sport-2-tr" tvg-name="S Sport 2 HD TR [TEST]" tvg-logo="https://iptvx.one/picons/s-sport-2-tr.png" group-title="TR🇹🇷D-SMART VİP",S Sport 2 HD TR [TEST]
+https://cyriustv.cc/live/ssport2tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tabii-spor-tr" tvg-name="TABii Spor 1 HD" tvg-logo="https://iptvx.one/picons/tabii-spor-tr.png" group-title="TR🇹🇷D-SMART VİP",TABii Spor 1 HD
+https://cyriustv.cc/live/tabii-spor1/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tabii-spor-tr" tvg-name="TABii Spor 2 HD" tvg-logo="https://iptvx.one/picons/tabii-spor-tr.png" group-title="TR🇹🇷D-SMART VİP",TABii Spor 2 HD
+https://cyriustv.cc/live/tabiisp-2/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tabii-spor-tr" tvg-name="TABii Spor 3 HD" tvg-logo="https://iptvx.one/picons/tabii-spor-tr.png" group-title="TR🇹🇷D-SMART VİP",TABii Spor 3 HD
+https://cyriustv.cc/live/tabsp3-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tabii-spor-tr" tvg-name="TABii Spor 4 HD" tvg-logo="https://iptvx.one/picons/tabii-spor-tr.png" group-title="TR🇹🇷D-SMART VİP",TABii Spor 4 HD
+https://cyriustv.cc/live/tabsp4-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Tatlı İntikam Dizi HD" group-title="TR🇹🇷D-SMART VİP",Tatlı İntikam Dizi HD
+https://cyriustv.cc/live/tatli_intikam_dizi/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TGRTHaber.tr" tvg-name="TGRT Haber" tvg-logo="https://iptv-epg.org/images/WkdXn-4AOKxHkuMKVQyhXlh1STWBsWh7-rk-Ep8RjXT9xAcd9lC7u3WhTngDj-qdmbB6wVh4Cid8ABLwME83bDsn6M-gkeSTJbOyeuhOVaP8FA" group-title="TR🇹🇷D-SMART VİP",TGRT Haber
+https://cyriustv.cc/live/tgrthaber/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tivibu-spor-1" tvg-name="Tivibu Spor 1 HD" tvg-logo="https://iptvx.one/picons/tivibu-spor-1.png" group-title="TR🇹🇷D-SMART VİP",Tivibu Spor 1 HD
+https://cyriustv.cc/live/tivibu-spor-1-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:tivibu-spor-2" tvg-name="Tivibu Spor 2 HD" tvg-logo="https://iptvx.one/picons/tivibu-spor-2.png" group-title="TR🇹🇷D-SMART VİP",Tivibu Spor 2 HD
+https://cyriustv.cc/live/tivibu-spor-2-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TLC.tr" tvg-name="TLC HD TR" tvg-logo="https://iptv-epg.org/images/jLtl8xcy2ITbd6kC-X8N-9nS4s1MSE_aStxjuFVDkvPE7RtBmt3rZzTOQYgNghxfyj_0GVZNUfAqmS_3Mugd9vcB1poJQRdlOoowXQ" group-title="TR🇹🇷D-SMART VİP",TLC HD TR
+https://cyriustv.cc/live/tlchdtr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="TMB TR" group-title="TR🇹🇷D-SMART VİP",TMB TR
+https://cyriustv.cc/live/tmbtr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRT2.tr" tvg-name="TRT2" tvg-logo="https://iptv-epg.org/images/TKMhzPMp-5pJq2xP0c0VIQPUBAZwiRyDv75jq5cFHVTI6YBTRhyfGLGUJ6hKKqqKqXBYtBwDnz48UwWM7pLP1xaA2m5s3JXETRJAcDE" group-title="TR🇹🇷D-SMART VİP",TRT2
+https://cyriustv.cc/live/trt-2/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTAVAZ.tr" tvg-name="TRT Avaz" tvg-logo="https://iptv-epg.org/images/8aw0MjrYHbTZS3XwD76qL0lz8n93hmTzoWTypCy0miSHp2AoIJIK1cKTR42dhXSvnWYg47V2yHKkYqHuBCEmgqE_DacoX-cVlK-lgbyp7gE" group-title="TR🇹🇷D-SMART VİP",TRT Avaz
+https://cyriustv.cc/live/trtavaz/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTBelgesel.tr" tvg-name="TRT Belgesel HD" tvg-logo="https://iptv-epg.org/images/FlRSEhoeLolQaDdUdStlDWsvU-xfOofPFBkW0heZDhtkql2p3TmS_NHX_ZSLWPN_oxOSrB39TWdRoGh2CJUx1M4O36-MmWCo8IJb70tVve2-o8C0" group-title="TR🇹🇷D-SMART VİP",TRT Belgesel HD
+https://cyriustv.cc/live/trtbelgesel/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:trt-cocuk-tr" tvg-name="TRT Cocuk" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="TR🇹🇷D-SMART VİP",TRT Cocuk
+https://cyriustv.cc/live/trtcocuk/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTHaber.tr" tvg-name="TRT Haber" tvg-logo="https://iptv-epg.org/images/mjtqzo9Wsiww6tU1uPa-n_tqp0ASImcIvL6r_ohzT2JtsTyd1ZD9CMN7glI3qyT7IuUCrpb7PMqc12L-_nJMFR4KZPJQVvPKxmJ28iv4Sijp" group-title="TR🇹🇷D-SMART VİP",TRT Haber
+https://cyriustv.cc/live/trthaber/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTSPOR.tr" tvg-name="TRT Spor HD" tvg-logo="https://iptv-epg.org/images/i9L9a2aa8chOfMMsFhxPmNEYtPieslsHjRhwa56TYz8_jioQUw3gfGSF0_hdDOOa4q6hS46OGxb_MNJCSTvRL-J05GwuNc7Xk36QdMg3-K0" group-title="TR🇹🇷D-SMART VİP",TRT Spor HD
+https://cyriustv.cc/live/trtsporhd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTSPORYILDIZ.tr" tvg-name="TRT Spor Yildiz" tvg-logo="https://iptv-epg.org/images/L4ZlAyqtcHq_BndH7b7nNr5YOn60AIhjVMvf_S9xOiywRgvZ3l5G2uUGQ4AUHyXE0SM-u6vKCddkc42fyxvc7EQekLcIICl8TvcaisU_CUOuLpvMqBM" group-title="TR🇹🇷D-SMART VİP",TRT Spor Yildiz
+https://cyriustv.cc/live/sinematv/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTTURK.tr" tvg-name="TRT Turk" tvg-logo="https://iptv-epg.org/images/Pcq25tfyQZNmONHo5ikIHNwYI81rb-DfcF2s8exYUZHxT91QVKNHb_V9wUUSyRXd7yws7Ro6tON2BDI9rqtIMieq40o-aFQ6YRE04Wv3hro" group-title="TR🇹🇷D-SMART VİP",TRT Turk
+https://cyriustv.cc/live/trtturktr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TRTWorld.tr" tvg-name="TRT World" tvg-logo="https://iptv-epg.org/images/I-7Vf7NP4c82PzHsBtGc-9pBiMBg2xdc2u_RbGySNzrADp_wPmQnefX6fZw_C4Sg6dWKAfSL-tvR1PbJ5KiQcDWmPDjwvsC9cc-cKszv4Y3w" group-title="TR🇹🇷D-SMART VİP",TRT World
+https://cyriustv.cc/live/trtworld/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="TR:TV100.tr" tvg-name="TV100 TR" tvg-logo="https://iptv-epg.org/images/YiDck9smTPSRgah6KTqVLkWQSdPbHUvB1OSb6CMWT2vAK81CpNqDqsRHh3GECNPrS3hqaHha583P-kvi6gk8923and7EGEVEIBwhneaG" group-title="TR🇹🇷D-SMART VİP",TV100 TR
+https://cyriustv.cc/live/tv100tr/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Zalim Istanbul HD" group-title="TR🇹🇷D-SMART VİP",Zalim Istanbul HD
+https://cyriustv.cc/live/zalim_istanbul_dizi/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Tabii TV HD" group-title="TR🇹🇷D-SMART VİP",Tabii TV HD
+https://cyriustv.cc/live/tabiitv/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="kontakt:1606" tvg-name="CBC Sport HD AZ" tvg-logo="https://cyriustv.cc/media/channel-logos/cbc-sport-hd-9ba470078c1b.png" group-title="Azərbaycan spor tvlər⚽️",CBC Sport HD AZ
+https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:idman" tvg-name="AzTV Idman HD" tvg-logo="https://iptvx.one/picons/idman.png" group-title="Azərbaycan spor tvlər⚽️",AzTV Idman HD
+https://cyriustv.cc/live/idman-az-dvbc/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="team:ch1693" tvg-name="Sport TV AZ HD" tvg-logo="https://cyriustv.cc/media/channel-logos/sptv1az-90e7bdaf4bdc.png" group-title="Azərbaycan spor tvlər⚽️",Sport TV AZ HD
+https://cyriustv.cc/live/sptv1az/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="Sport TV AZ 2 HD" tvg-logo="https://cyriustv.cc/media/channel-logos/sptv2az-79160cd45d32.png" group-title="Azərbaycan spor tvlər⚽️",Sport TV AZ 2 HD
+https://cyriustv.cc/live/sptv2az/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-name="TVNet Sport AZ" tvg-logo="https://cyriustv.cc/media/channel-logos/tvnetsportaz11-8d77379cc367.png" group-title="Azərbaycan spor tvlər⚽️",TVNet Sport AZ
+https://cyriustv.cc/live/tvnetsportaz11/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-tv" tvg-name="МАТЧ! HD orig" tvg-logo="https://iptvx.one/picons/match-tv.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! HD orig
+https://cyriustv.cc/live/matchhdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-arena" tvg-name="МАТЧ! Арена HD orig" tvg-logo="https://iptvx.one/picons/match-arena.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! Арена HD orig
+https://cyriustv.cc/live/matcharenahdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-boets" tvg-name="МАТЧ! Боец HD orig" tvg-logo="https://iptvx.one/picons/match-boec.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! Боец HD orig
+https://cyriustv.cc/live/matchboechdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-igra" tvg-name="МАТЧ! Игра HD orig" tvg-logo="https://iptvx.one/picons/match-igra.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! Игра HD orig
+https://cyriustv.cc/live/matchigrahdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-nash-sport" tvg-name="МАТЧ! Страна HD orig" tvg-logo="https://iptvx.one/picons/match-strana.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! Страна HD orig
+https://cyriustv.cc/live/matchstranahdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-football1" tvg-name="МАТЧ! ФУТБОЛ 1 HD orig" tvg-logo="https://iptvx.one/picons/match-football1.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! ФУТБОЛ 1 HD orig
+https://cyriustv.cc/live/matchfutbol1hdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-football2" tvg-name="МАТЧ! ФУТБОЛ 2 HD orig" tvg-logo="https://iptvx.one/picons/match-football2.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! ФУТБОЛ 2 HD orig
+https://cyriustv.cc/live/matchfutbol2hdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="iptvxone:match-football3" tvg-name="МАТЧ! ФУТБОЛ 3 HD orig" tvg-logo="https://iptvx.one/picons/match-football3.png" group-title="NTV + SPOR VİP⚽️",МАТЧ! ФУТБОЛ 3 HD orig
+https://cyriustv.cc/live/matchfutbol3hdorig/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="YOSSOMAIN:elb281" tvg-name="МАТЧ! Футбол 3 HD [QHD]" group-title="NTV + SPOR VİP⚽️",МАТЧ! Футбол 3 HD [QHD]
+https://cyriustv.cc/live/38313/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="YOSSOMAIN:elb277" tvg-name="МАТЧ! Футбол 1 HD [QHD]" group-title="NTV + SPOR VİP⚽️",МАТЧ! Футбол 1 HD [QHD]
+https://cyriustv.cc/live/38311/index.m3u8?sid=EPADRWAJLFVN
+#EXTINF:-1 tvg-id="YOSSOMAIN:elb279" tvg-name="МАТЧ! Футбол 2 HD [QHD]" group-title="NTV + SPOR VİP⚽️",МАТЧ! Футбол 2 HD [QHD]
+https://cyriustv.cc/live/38312/index.m3u8?sid=EPADRWAJLFVN
