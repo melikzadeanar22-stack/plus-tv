@@ -820,13 +820,3 @@ https://tv.gunaz.tv/hls/live.m3u8
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 tvg-id="WestAzerbaijanTV.ir" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/thumb/2/21/Urmia_TV.svg/960px-Urmia_TV.svg.png" group-title="AZƏRBAYCAN🖥",West Azerbaijan TV
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
-#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 1 TR
-https://ds.d93277a9ds0ek90.help//beyins1/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 2 TR
-https://ds.d93277a9ds0ek90.help//b2/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 3 TR
-https://ds.d93277a9ds0ek90.help//b3/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 4 TR
-https://ds.d93277a9ds0ek90.help//b4/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Bein Sportlar TR⚽️ Test",Bein sport 5 TR
-https://ds.d93277a9ds0ek90.help//b5/tracks-v1a1/mono.m3u8
